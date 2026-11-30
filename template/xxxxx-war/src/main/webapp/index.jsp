@@ -6,6 +6,9 @@
 
 <%
 String ipDisplay = System.getProperty("com.sw-builder.sync.app.ip-display");
+if (ipDisplay == null || ipDisplay.isEmpty() || "null".equals(ipDisplay)) {
+  ipDisplay = "gator-go";
+}
 String op = (String)request.getAttribute("op");
 if (op == null) {
   op = "Home";
