@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Login</title>
 <link rel="stylesheet" type="text/css" href="resources/css/jquery-ui.css">
-<link rel="stylesheet" type="text/css" href="resources/css/pojo_style.css" />
+<link rel="stylesheet" type="text/css" href="resources/css/pojo_style.css?v=6" />
 <script src="resources/js/jquery-1.11.1.min.js"></script>
 <script src="resources/js/jquery-ui.min.js"></script>
 <script src="resources/js/pojo-ui.js"></script>
