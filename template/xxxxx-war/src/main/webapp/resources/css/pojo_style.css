@@ -223,17 +223,31 @@ nav, #tabs ul {
 }
 
 .app-item {
-  background: white;
+  background: #dbeafe;
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   padding: 1rem;
   text-align: center;
-  transition: transform 0.15s ease;
+  transition: transform 0.15s ease, background 0.15s ease;
+  border: 1px solid #bfdbfe;
 }
 
 .app-item:hover {
   transform: translateY(-2px);
   box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+  background: #bfdbfe;
+}
+
+.app-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.app-label {
+  color: #1e3a8a;
+  font-weight: bold;
+  display: block;
+  margin-top: 0.5rem;
 }
 
 /* Responsive */
