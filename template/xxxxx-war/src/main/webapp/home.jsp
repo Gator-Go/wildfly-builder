@@ -23,7 +23,7 @@ ___JSP_HOME_URLS___
     text-decoration: none;
     border-radius: 8px;
     padding: 1.2rem 1.5rem;
-    max-width: 560px;
+    max-width: 520px;
     box-shadow: 0 4px 12px rgba(0,0,0,0.15);
     transition: background 0.2s ease;
   }
@@ -32,22 +32,18 @@ ___JSP_HOME_URLS___
   }
   .swb-header-content {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 1.4rem;
-    flex-wrap: nowrap;
+    gap: 1rem;
+    text-align: center;
   }
   .swb-header-content img {
     height: 72px;
     width: auto;
-    flex-shrink: 0;
-  }
-  .swb-header-text {
-    flex: 1;
-    min-width: 0;
   }
   .swb-header-text h1 {
     margin: 0 0 0.15rem 0;
-    font-size: 1.5rem;
+    font-size: 1.7rem;
     font-weight: bold;
     color: white;
     line-height: 1.2;
