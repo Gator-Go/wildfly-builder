@@ -187,14 +187,14 @@ nav, #tabs ul {
 
 /* Login specific */
 #pojo-login {
-  background: var(--card-bg);
+  background: #dbeafe;
   color: var(--text);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   max-width: 400px;
   margin: 3rem auto;
   padding: 2rem;
-  border: 1px solid var(--border);
+  border: 1px solid #bfdbfe;
 }
 
 #pojo-login div {
@@ -213,6 +213,7 @@ nav, #tabs ul {
   border: 1px solid var(--border);
   border-radius: 4px;
   font-size: 1rem;
+  background: white;
 }
 
 /* Grid for home apps */
