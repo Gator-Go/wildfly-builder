@@ -23,7 +23,7 @@ ___JSP_HOME_URLS___
     text-decoration: none;
     border-radius: 8px;
     padding: 1.2rem 1.5rem;
-    max-width: 520px;
+    max-width: 560px;
     box-shadow: 0 4px 12px rgba(0,0,0,0.15);
     transition: background 0.2s ease;
   }
@@ -34,16 +34,20 @@ ___JSP_HOME_URLS___
     display: flex;
     align-items: center;
     gap: 1.4rem;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
   }
   .swb-header-content img {
     height: 72px;
     width: auto;
     flex-shrink: 0;
   }
+  .swb-header-text {
+    flex: 1;
+    min-width: 0;
+  }
   .swb-header-text h1 {
     margin: 0 0 0.15rem 0;
-    font-size: 1.7rem;
+    font-size: 1.5rem;
     font-weight: bold;
     color: white;
     line-height: 1.2;
