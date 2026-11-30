@@ -74,18 +74,28 @@ nav, #tabs ul {
 
 #tabs ul li {
   margin: 0;
+  background: transparent !important;
+  border: none !important;
 }
 
 #tabs ul li a {
-  color: white;
+  color: white !important;
   padding: 0.5rem 1rem;
   display: inline-block;
   border-radius: 4px;
+  background: transparent;
+}
+
+/* Inactive tabs — light blue so text is readable */
+#tabs ul li.ui-state-default:not(.ui-tabs-active) a {
+  background: #dbeafe !important;
+  color: #1e3a8a !important;
 }
 
 #tabs ul li.ui-tabs-active a,
 #tabs ul li a:hover {
-  background: rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.15) !important;
+  color: white !important;
 }
 
 .container {
