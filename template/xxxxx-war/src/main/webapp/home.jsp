@@ -57,7 +57,7 @@ ___JSP_HOME_URLS___
 
 <a href="https://sw-builder.com" target="_blank" class="swb-header-link">
   <div class="swb-header-content">
-    <img src="https://sw-builder.com/logo.png" alt="SW Builder Logo">
+    <img src="https://sw-builder.com/logos/logo.png" alt="SW Builder Logo">
     <div class="swb-header-text">
       <h1>Software Builder Factories</h1>
       <p>One options set. Two factories. Apps that can sync.</p>
