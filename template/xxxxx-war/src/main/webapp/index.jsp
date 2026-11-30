@@ -7,7 +7,11 @@
 <%
 String ipDisplay = System.getProperty("com.sw-builder.sync.app.ip-display");
 if (ipDisplay == null || ipDisplay.isEmpty() || "null".equals(ipDisplay)) {
-  ipDisplay = "gator-go";
+  // Fall back to the actual host name so each deployment shows its own (sw-builder.com / gator-go.com)
+  ipDisplay = request.getServerName();
+  if (ipDisplay == null || ipDisplay.isEmpty()) {
+    ipDisplay = "unknown";
+  }
 }
 String op = (String)request.getAttribute("op");
 if (op == null) {
