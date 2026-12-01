@@ -251,7 +251,12 @@ nav, #tabs ul {
   margin-top: 0.5rem;
 }
 
-/* Responsive */
+.list-actions {
+  margin-top: 1.25rem;
+  text-align: center;
+}
+
+/* Responsive + vertical stack for list tables on phones */
 @media (max-width: 768px) {
   .app-header-content {
     flex-direction: column;
@@ -263,15 +268,56 @@ nav, #tabs ul {
   #tabs ul {
     flex-direction: column;
   }
-  .pojo_tablestyle {
-    font-size: 0.9rem;
-  }
-  .pojo_tablestyle th, .pojo_tablestyle td {
-    padding: 0.4rem 0.3rem;
-  }
   #pojo-login {
     margin: 1rem;
     width: auto;
+  }
+
+  /* Stack table rows into vertical cards */
+  table.mobile-stack,
+  table.mobile-stack thead,
+  table.mobile-stack tbody,
+  table.mobile-stack th,
+  table.mobile-stack td,
+  table.mobile-stack tr {
+    display: block;
+    width: 100%;
+  }
+
+  table.mobile-stack thead {
+    display: none;
+  }
+
+  table.mobile-stack tr {
+    margin-bottom: 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--card-bg);
+    padding: 0.75rem;
+    box-shadow: var(--shadow);
+  }
+
+  table.mobile-stack td {
+    border: none;
+    padding: 0.45rem 0.25rem;
+    text-align: left;
+    border-bottom: 1px dashed #e2e8f0;
+  }
+
+  table.mobile-stack td:last-child {
+    border-bottom: none;
+  }
+
+  .list-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: stretch;
+  }
+
+  .list-actions .btn {
+    width: 100%;
+    margin: 0.2rem 0;
   }
 }
 

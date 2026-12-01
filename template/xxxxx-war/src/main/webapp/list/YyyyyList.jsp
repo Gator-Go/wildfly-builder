@@ -36,22 +36,10 @@ if (role == null)
        <label style="color: green;width: 100%;text-align: left;">${msg}</label> 
     </p>
 
-    <div style="margin-bottom:1rem;">
-      <c:if test="${ role != 'GUEST' }">
-        <a href='<c:out value="${addURL}" />' class="btn">Add</a>
-      </c:if>
-      <a href='<c:out value="${searchURL}" />' class="btn">Search</a>
-      <c:if test="${!empty previousFlag}">
-        <a href='<c:out value="${previousURL}" />' class="btn">Prev</a>
-      </c:if>
-      <c:if test="${!empty nextFlag}">
-        <a href='<c:out value="${nextURL}" />' class="btn">Next</a>
-      </c:if>
-    </div>
-
     <p><strong>${pageInfo}</strong></p>
 
-    <table class="pojo_tablestyle">
+    <!-- Data table first -->
+    <table class="pojo_tablestyle mobile-stack">
       <thead>
         <tr>
           <th>Action</th>
@@ -92,5 +80,20 @@ ___JSP_LIST_BODY___
         </c:forEach>
       </tbody>
     </table>
+
+    <!-- Add / Search / paging buttons moved to the bottom -->
+    <div class="list-actions" style="margin-top:1.25rem; text-align:center;">
+      <c:if test="${ role != 'GUEST' }">
+        <a href='<c:out value="${addURL}" />' class="btn">Add</a>
+      </c:if>
+      <a href='<c:out value="${searchURL}" />' class="btn">Search</a>
+      <c:if test="${!empty previousFlag}">
+        <a href='<c:out value="${previousURL}" />' class="btn">Prev</a>
+      </c:if>
+      <c:if test="${!empty nextFlag}">
+        <a href='<c:out value="${nextURL}" />' class="btn">Next</a>
+      </c:if>
+    </div>
+
   </div>
 </section>
