@@ -10,6 +10,53 @@ if (role == null)
     role = "GUEST";
 %>
 
+<style>
+/* Force mobile card layout — injected so it always applies */
+@media (max-width: 768px) {
+  table.mobile-stack {
+    display: block !important;
+    width: 100% !important;
+  }
+  table.mobile-stack thead {
+    display: none !important;
+  }
+  table.mobile-stack tbody {
+    display: block !important;
+    width: 100% !important;
+  }
+  table.mobile-stack tr {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    margin: 0 0 1.25rem 0 !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 8px !important;
+    background: #ffffff !important;
+    padding: 0.75rem !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08) !important;
+  }
+  table.mobile-stack td {
+    display: block !important;
+    width: 100% !important;
+    border: none !important;
+    padding: 0.5rem 0.25rem !important;
+    text-align: left !important;
+    border-bottom: 1px dashed #e2e8f0 !important;
+    word-break: break-word !important;
+    overflow-wrap: anywhere !important;
+  }
+  table.mobile-stack td:last-child {
+    border-bottom: none !important;
+    padding-top: 0.75rem !important;
+  }
+  table.mobile-stack td img {
+    max-width: 100% !important;
+    height: auto !important;
+    display: block !important;
+  }
+}
+</style>
+
 <c:if test="${ role != 'GUEST' }">
   <c:url value="do" var="addURL">
     <c:param name="op"   value="YyyyyAdd" />
