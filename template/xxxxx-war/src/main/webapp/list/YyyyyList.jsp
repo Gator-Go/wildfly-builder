@@ -42,8 +42,8 @@ if (role == null)
     <table class="pojo_tablestyle mobile-stack">
       <thead>
         <tr>
-          <th>Action</th>
 ___JSP_LIST_HEADING___
+          <th>Action</th>
         </tr>
       </thead>
       <tbody>
@@ -66,6 +66,7 @@ ___JSP_LIST_HEADING___
 
 ___JSP_LIST_URL_ONE2MANY_PARENT___
 ___JSP_LIST_URL_ONE2MANY_PARENT_ALERT___
+___JSP_LIST_BODY___
             <td>
               <a href='<c:out value="${viewURL}" />' class="btn">View</a>
               <c:if test="${ role != 'GUEST' }">
@@ -75,7 +76,6 @@ ___JSP_LIST_URL_ONE2MANY_PARENT_ALERT___
                 </c:if>
               </c:if>
             </td>
-___JSP_LIST_BODY___
           </tr>
         </c:forEach>
       </tbody>
