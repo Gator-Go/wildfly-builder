@@ -256,7 +256,7 @@ nav, #tabs ul {
   text-align: center;
 }
 
-/* Responsive + vertical stack for list tables on phones */
+/* Responsive + FORCE vertical stack for list tables on phones */
 @media (max-width: 768px) {
   .app-header-content {
     flex-direction: column;
@@ -273,23 +273,27 @@ nav, #tabs ul {
     width: auto;
   }
 
-  /* Stack table rows into vertical cards */
-  table.mobile-stack,
-  table.mobile-stack thead,
-  table.mobile-stack tbody,
-  table.mobile-stack th,
-  table.mobile-stack td,
-  table.mobile-stack tr {
-    display: block;
-    width: 100%;
+  /* Force every cell to stack fully vertical */
+  table.mobile-stack {
+    display: block !important;
+    width: 100% !important;
+    border-collapse: separate !important;
   }
 
   table.mobile-stack thead {
-    display: none;
+    display: none !important;
+  }
+
+  table.mobile-stack tbody {
+    display: block !important;
+    width: 100% !important;
   }
 
   table.mobile-stack tr {
-    margin-bottom: 1rem;
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    margin-bottom: 1.25rem;
     border: 1px solid var(--border);
     border-radius: var(--radius);
     background: var(--card-bg);
@@ -298,14 +302,26 @@ nav, #tabs ul {
   }
 
   table.mobile-stack td {
-    border: none;
-    padding: 0.45rem 0.25rem;
-    text-align: left;
-    border-bottom: 1px dashed #e2e8f0;
+    display: block !important;
+    width: 100% !important;
+    border: none !important;
+    padding: 0.5rem 0.25rem !important;
+    text-align: left !important;
+    border-bottom: 1px dashed #e2e8f0 !important;
+    word-break: break-word;
+    overflow-wrap: anywhere;
   }
 
   table.mobile-stack td:last-child {
-    border-bottom: none;
+    border-bottom: none !important;
+  }
+
+  /* Constrain images inside cells so they don't force horizontal layout */
+  table.mobile-stack td img {
+    max-width: 100% !important;
+    height: auto !important;
+    display: block;
+    margin: 0.25rem 0;
   }
 
   .list-actions {
