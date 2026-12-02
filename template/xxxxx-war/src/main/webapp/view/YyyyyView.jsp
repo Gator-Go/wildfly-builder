@@ -7,6 +7,46 @@
 String httpRoot = System.getProperty("com.sw-builder.sync.app.http-root");
 %>
 
+<style>
+/* Stack view table cells so labels appear above values on phones */
+@media (max-width: 768px) {
+  table.pojo_tablestyle {
+    display: block !important;
+    width: 100% !important;
+  }
+  table.pojo_tablestyle tr {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    margin-bottom: 1rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #ffffff;
+    padding: 0.75rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  table.pojo_tablestyle td {
+    display: block !important;
+    width: 100% !important;
+    text-align: left !important;
+    padding: 0.35rem 0.25rem !important;
+    border: none !important;
+  }
+  table.pojo_tablestyle td label {
+    display: block;
+    font-weight: bold;
+    color: #1e40af;
+    margin-bottom: 0.2rem;
+  }
+  table.pojo_tablestyle td img {
+    max-width: 100% !important;
+    height: auto !important;
+    display: block;
+    margin-top: 0.25rem;
+  }
+}
+</style>
+
 ___LOCS_DEFINITION_LOC___
 ___LOCS_DEFINITION_CURRENT_LOC___
 
