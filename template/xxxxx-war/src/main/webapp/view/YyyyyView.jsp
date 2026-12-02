@@ -8,29 +8,40 @@ String httpRoot = System.getProperty("com.sw-builder.sync.app.http-root");
 %>
 
 <style>
-/* Stack view table cells so labels appear above values on phones */
+/* Mobile: one card, labels above values, respect hidden details */
 @media (max-width: 768px) {
   table.pojo_tablestyle {
     display: block !important;
     width: 100% !important;
-  }
-  table.pojo_tablestyle tr {
-    display: flex !important;
-    flex-direction: column !important;
-    width: 100% !important;
-    margin-bottom: 1rem;
     border: 1px solid #e2e8f0;
     border-radius: 8px;
     background: #ffffff;
     padding: 0.75rem;
     box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    margin-bottom: 1rem;
+  }
+  table.pojo_tablestyle tr {
+    display: block !important;
+    width: 100% !important;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+  }
+  table.pojo_tablestyle tr.detail {
+    display: none !important; /* keep hidden until Details is clicked */
   }
   table.pojo_tablestyle td {
     display: block !important;
     width: 100% !important;
     text-align: left !important;
-    padding: 0.35rem 0.25rem !important;
+    padding: 0.4rem 0.25rem !important;
     border: none !important;
+    border-bottom: 1px dashed #e2e8f0 !important;
+  }
+  table.pojo_tablestyle td:last-child {
+    border-bottom: none !important;
   }
   table.pojo_tablestyle td label {
     display: block;
