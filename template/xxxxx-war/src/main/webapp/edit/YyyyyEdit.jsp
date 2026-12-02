@@ -13,6 +13,22 @@ table.pojo_tablestyle td label {
   letter-spacing: 0.02em;
 }
 
+/* Keep all form controls inside the card */
+table.pojo_tablestyle td input,
+table.pojo_tablestyle td select,
+table.pojo_tablestyle td textarea {
+  max-width: 100% !important;
+  width: 100% !important;
+  box-sizing: border-box;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+table.pojo_tablestyle td textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
 /* Hide the empty header row */
 table.pojo_tablestyle tr:first-child {
   display: none !important;
@@ -29,6 +45,7 @@ table.pojo_tablestyle tr:first-child {
     padding: 0.75rem;
     box-shadow: 0 2px 8px rgba(0,0,0,0.06);
     margin-bottom: 1rem;
+    overflow: hidden;
   }
   table.pojo_tablestyle tr:not(:first-child) {
     display: block !important;
@@ -45,6 +62,7 @@ table.pojo_tablestyle tr:first-child {
     padding: 0.4rem 0.25rem !important;
     border: none !important;
     border-bottom: 1px dashed #e2e8f0 !important;
+    overflow: hidden;
   }
   table.pojo_tablestyle td:last-child {
     border-bottom: none !important;
@@ -53,11 +71,9 @@ table.pojo_tablestyle tr:first-child {
     display: block;
     margin-bottom: 0.2rem;
   }
-  table.pojo_tablestyle td img,
-  table.pojo_tablestyle td input,
-  table.pojo_tablestyle td select,
-  table.pojo_tablestyle td textarea {
+  table.pojo_tablestyle td img {
     max-width: 100% !important;
+    height: auto !important;
   }
 }
 </style>
