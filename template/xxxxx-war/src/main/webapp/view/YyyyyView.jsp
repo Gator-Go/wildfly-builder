@@ -29,8 +29,9 @@ String httpRoot = System.getProperty("com.sw-builder.sync.app.http-root");
     background: transparent;
     box-shadow: none;
   }
+  /* Keep detail rows hidden by default; inline style from jQuery can override */
   table.pojo_tablestyle tr.detail {
-    display: none !important; /* keep hidden until Details is clicked */
+    display: none;
   }
   table.pojo_tablestyle td {
     display: block !important;
