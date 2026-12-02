@@ -5,6 +5,63 @@
 String httpRoot = System.getProperty("com.sw-builder.sync.app.http-root");
 %>
 
+<style>
+/* Labels stand out from data */
+table.pojo_tablestyle td label {
+  font-weight: bold;
+  color: #f97316;
+  letter-spacing: 0.02em;
+}
+
+/* Hide the empty header row */
+table.pojo_tablestyle tr:first-child {
+  display: none !important;
+}
+
+/* Mobile stacked card */
+@media (max-width: 768px) {
+  table.pojo_tablestyle {
+    display: block !important;
+    width: 100% !important;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #ffffff;
+    padding: 0.75rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    margin-bottom: 1rem;
+  }
+  table.pojo_tablestyle tr:not(:first-child) {
+    display: block !important;
+    width: 100% !important;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+  }
+  table.pojo_tablestyle td {
+    display: block !important;
+    width: 100% !important;
+    text-align: left !important;
+    padding: 0.4rem 0.25rem !important;
+    border: none !important;
+    border-bottom: 1px dashed #e2e8f0 !important;
+  }
+  table.pojo_tablestyle td:last-child {
+    border-bottom: none !important;
+  }
+  table.pojo_tablestyle td label {
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+  table.pojo_tablestyle td img,
+  table.pojo_tablestyle td input,
+  table.pojo_tablestyle td select,
+  table.pojo_tablestyle td textarea {
+    max-width: 100% !important;
+  }
+}
+</style>
+
 <section class="section">
   <h2 class="section-header">DDDDD Edit Form</h2>
   <div class="pojo-section-body">
@@ -61,7 +118,7 @@ ___JSP_EDIT_THUMB_POST___
 
       <p>
         <button class="btn" id="edit" type="button" onclick='goYyyyyEdit("${opAction}");'>Edit</button>
-        <button class="btn btnBack" id="back" type="button" onclick='goYyyyyEdit("${opBack}");'>Back</button>
+        <button class="btn" id="back" type="button" onclick='goYyyyyEdit("${opBack}");'>Back</button>
       </p>
     </form>
 
