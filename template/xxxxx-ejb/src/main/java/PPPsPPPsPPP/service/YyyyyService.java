@@ -131,7 +131,7 @@ ___SAVE_NAME_POST___
             yyyyy.setId(null);
             em.persist(yyyyy);
             if (yyyyy.getDeviceId() == null || yyyyy.getDeviceId().longValue() == 0)
-                yyyyy.setDeviceId(new Long(1));
+                yyyyy.setDeviceId(Long.valueOf(1));
             if (yyyyy.getYyyyyId() == null || yyyyy.getYyyyyId().longValue() == 0)
                 yyyyy.setYyyyyId(yyyyy.getId());
             em.merge(yyyyy);
@@ -168,7 +168,7 @@ ___RENAME_PICTURE_POST___
             yyyyy.setId(null);
             em.persist(yyyyy);
             if (yyyyy.getDeviceId() == null || yyyyy.getDeviceId().longValue() == 0)
-                yyyyy.setDeviceId(new Long(1));
+                yyyyy.setDeviceId(Long.valueOf(1));
             if (yyyyy.getYyyyyId() == null || yyyyy.getYyyyyId().longValue() == 0)
                 yyyyy.setYyyyyId(yyyyy.getId());
             em.merge(yyyyy);
@@ -345,9 +345,9 @@ ___DELETE_CHILD_ARRAY_PARENT___
            return "The Yyyyy ID " + id.toString() + " not found.";
         }
 
-        Boolean boolVal = new Boolean(true);
+        Boolean boolVal = Boolean.valueOf(true);
         if (yyyyy.getDeleteFlag().booleanValue() == true)
-            boolVal = new Boolean(false);
+            boolVal = Boolean.valueOf(false);
 
         try {
 
