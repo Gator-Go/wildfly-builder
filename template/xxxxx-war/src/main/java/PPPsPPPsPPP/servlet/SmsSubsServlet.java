@@ -90,7 +90,7 @@ public class SmsSubsServlet extends HttpServlet {
 
     public void doViewSmsSubs(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 
-        Long userSmsId = new Long(req.getParameter("id"));
+        Long userSmsId = Long.valueOf(req.getParameter("id"));
         UserSms userSms = SmsSubsService.getUserSms(userSmsId);
 
         req.setAttribute("smsSubs", userSms);
@@ -175,7 +175,7 @@ public class SmsSubsServlet extends HttpServlet {
 
     public void doEditSmsSubs(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 
-        Long userSmsId = new Long(req.getParameter("id"));
+        Long userSmsId = Long.valueOf(req.getParameter("id"));
         UserSms userSms = SmsSubsService.getUserSms(userSmsId);
         dataHelper.loadSmsSubsFormData(userSms, req);
         dataHelper.loadEventSmsSubsData(req);
@@ -206,7 +206,7 @@ public class SmsSubsServlet extends HttpServlet {
             return;
         }
 
-        Long userSmsId = new Long(req.getParameter("id"));
+        Long userSmsId = Long.valueOf(req.getParameter("id"));
         UserSms userSms = SmsSubsService.getUserSms(userSmsId);
 
         dataHelper.loadUserSms(userSms, req);
@@ -233,7 +233,7 @@ public class SmsSubsServlet extends HttpServlet {
     */
     public void doDeleteSmsSubs(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 
-        Long userSmsId = new Long(req.getParameter("id"));
+        Long userSmsId = Long.valueOf(req.getParameter("id"));
         UserSms userSms = SmsSubsService.getUserSms(userSmsId);
         req.setAttribute("smsSubs", userSms);
 
@@ -251,7 +251,7 @@ public class SmsSubsServlet extends HttpServlet {
     */
     public void doDeleteSmsSubsAction(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 
-        Long userSmsId = new Long(req.getParameter("id"));
+        Long userSmsId = Long.valueOf(req.getParameter("id"));
 
         String result = SmsSubsService.deleteUserSms(userSmsId);
         if (!result.equals("Success"))
