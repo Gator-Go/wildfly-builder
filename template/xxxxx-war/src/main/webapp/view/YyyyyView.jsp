@@ -8,6 +8,13 @@ String httpRoot = System.getProperty("com.sw-builder.sync.app.http-root");
 %>
 
 <style>
+/* Labels stand out from data on all screen sizes */
+table.pojo_tablestyle td label {
+  font-weight: bold;
+  color: #f97316; /* accent orange */
+  letter-spacing: 0.02em;
+}
+
 /* Hide the empty header row that creates the blue line — all screen sizes */
 table.pojo_tablestyle tr:first-child {
   display: none !important;
@@ -51,7 +58,8 @@ table.pojo_tablestyle tr:first-child {
   table.pojo_tablestyle td label {
     display: block;
     font-weight: bold;
-    color: #1e40af;
+    color: #f97316;
+    letter-spacing: 0.02em;
     margin-bottom: 0.2rem;
   }
   table.pojo_tablestyle td img {
