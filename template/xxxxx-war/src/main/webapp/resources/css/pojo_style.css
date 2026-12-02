@@ -121,7 +121,7 @@ nav, #tabs ul {
   font-weight: bold;
   padding: 0 0 0.75rem 0;
   margin: 0 0 1rem 0;
-  border-bottom: 3px solid var(--accent);
+  border-bottom: none; /* removed the line under the header */
 }
 
 .pojo-section-body {

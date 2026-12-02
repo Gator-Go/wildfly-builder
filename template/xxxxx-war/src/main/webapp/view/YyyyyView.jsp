@@ -8,7 +8,7 @@ String httpRoot = System.getProperty("com.sw-builder.sync.app.http-root");
 %>
 
 <style>
-/* Mobile: one card, labels above values, respect hidden details */
+/* Mobile: one card, labels above values; do not force detail rows visible */
 @media (max-width: 768px) {
   table.pojo_tablestyle {
     display: block !important;
@@ -20,7 +20,7 @@ String httpRoot = System.getProperty("com.sw-builder.sync.app.http-root");
     box-shadow: 0 2px 8px rgba(0,0,0,0.06);
     margin-bottom: 1rem;
   }
-  table.pojo_tablestyle tr {
+  table.pojo_tablestyle tr:not(.detail) {
     display: block !important;
     width: 100% !important;
     margin: 0;
@@ -29,9 +29,8 @@ String httpRoot = System.getProperty("com.sw-builder.sync.app.http-root");
     background: transparent;
     box-shadow: none;
   }
-  /* Keep detail rows hidden by default; inline style from jQuery can override */
   table.pojo_tablestyle tr.detail {
-    display: none;
+    display: none; /* inline style or jQuery can override this */
   }
   table.pojo_tablestyle td {
     display: block !important;
