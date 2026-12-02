@@ -8,7 +8,7 @@ String httpRoot = System.getProperty("com.sw-builder.sync.app.http-root");
 %>
 
 <style>
-/* Hide the empty header row that creates the blue line */
+/* Hide the empty header row that creates the blue line — all screen sizes */
 table.pojo_tablestyle tr:first-child {
   display: none !important;
 }
@@ -25,7 +25,7 @@ table.pojo_tablestyle tr:first-child {
     box-shadow: 0 2px 8px rgba(0,0,0,0.06);
     margin-bottom: 1rem;
   }
-  table.pojo_tablestyle tr:not(.detail) {
+  table.pojo_tablestyle tr:not(.detail):not(:first-child) {
     display: block !important;
     width: 100% !important;
     margin: 0;
