@@ -65,9 +65,9 @@ public class XxxxxSettings {
     // Default values
     private String FormatDateStr = "yyyy/MM/dd";
     private String FormatDateTimeStr = "yyyy/MM/dd HH:mm:ss";
-    private Boolean ShowSync = new Boolean(false);
-    private Integer RowsAlert = new Integer(20);
-    private Integer RowsToPage = new Integer(20);
+    private Boolean ShowSync = Boolean.valueOf(false);
+    private Integer RowsAlert = Integer.valueOf(20);
+    private Integer RowsToPage = Integer.valueOf(20);
     private Integer MaxVideos = 1000;
 
     // Get values
