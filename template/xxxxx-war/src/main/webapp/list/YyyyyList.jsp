@@ -76,7 +76,7 @@ if (role == null)
 </c:url>
 
 <section class="section">
-  <h2 class="section-header">DDDDD List</h2>
+  <h2 class="section-header">List DDDDD</h2>
   <div class="pojo-section-body">
 
     <p>
@@ -131,9 +131,9 @@ ___JSP_LIST_BODY___
     <!-- Add / Search / paging buttons moved to the bottom -->
     <div class="list-actions" style="margin-top:1.25rem; text-align:center;">
       <c:if test="${ role != 'GUEST' }">
-        <a href='<c:out value="${addURL}" />' class="btn">Add</a>
+        <a href='<c:out value="${addURL}" />' class="btn">Add DDDDD</a>
       </c:if>
-      <a href='<c:out value="${searchURL}" />' class="btn">Search</a>
+      <a href='<c:out value="${searchURL}" />' class="btn">Search DDDDD</a>
       <c:if test="${!empty previousFlag}">
         <a href='<c:out value="${previousURL}" />' class="btn">Prev</a>
       </c:if>
