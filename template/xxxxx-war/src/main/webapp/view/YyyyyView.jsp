@@ -148,8 +148,10 @@ ___PUSH_CURRENT_LOC___
 
         <p>
             <button class='btn' id="back" type="button" onclick='goYyyyyView("${opBack}");'>Back</button>
+            <c:if test="${sessionScope.role != 'GUEST'}">
             &nbsp;&nbsp;&nbsp;
             <button class='btn' id="show" type="button" onclick='goShow();'>Details</button>
+            </c:if>
         </p>
 
     </form>
