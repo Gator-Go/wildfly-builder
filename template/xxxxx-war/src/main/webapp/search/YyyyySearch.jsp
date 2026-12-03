@@ -153,6 +153,16 @@ ___JSP_SRCH_ONE2MANY_CHILD_ALERT___
     $(y).datepicker({dateFormat:fmt});
     $(y).focus();
   }
+
+  // Truncate long select option texts so pick lists stay readable
+  $(function() {
+    $('select option').each(function() {
+      var text = $(this).text();
+      if (text.length > 60) {
+        $(this).text(text.substring(0, 57) + '...');
+      }
+    });
+  });
 </script>
 
 </div>
