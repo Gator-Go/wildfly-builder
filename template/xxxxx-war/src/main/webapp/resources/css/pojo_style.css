@@ -64,12 +64,13 @@ header, .app-header {
 
 nav, #tabs ul {
   background: var(--nav);
-  padding: 0.5rem 1rem;
+  padding: 0.4rem 0.75rem;
   margin: 0;
   list-style: none;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.35rem;
+  justify-content: flex-start;
 }
 
 #tabs ul li {
@@ -80,10 +81,12 @@ nav, #tabs ul {
 
 #tabs ul li a {
   color: white !important;
-  padding: 0.5rem 1rem;
+  padding: 0.4rem 0.75rem;
   display: inline-block;
   border-radius: 4px;
   background: transparent;
+  font-size: 0.95rem;
+  white-space: nowrap;
 }
 
 /* Inactive tabs — light blue so text is readable */
@@ -265,9 +268,21 @@ nav, #tabs ul {
   .app-user-info {
     text-align: center;
   }
+
+  /* Compact horizontal nav on phone (wraps if needed) — like sw-builder.com */
   #tabs ul {
-    flex-direction: column;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 0.3rem 0.5rem;
+    gap: 0.25rem;
   }
+
+  #tabs ul li a {
+    padding: 0.35rem 0.6rem;
+    font-size: 0.85rem;
+  }
+
   #pojo-login {
     margin: 1rem;
     width: auto;
@@ -341,4 +356,9 @@ nav, #tabs ul {
   body { font-size: 15px; }
   .app-title { font-size: 1.3rem; }
   button, .btn { width: 100%; margin: 0.4rem 0; }
+
+  #tabs ul li a {
+    padding: 0.3rem 0.5rem;
+    font-size: 0.8rem;
+  }
 }
