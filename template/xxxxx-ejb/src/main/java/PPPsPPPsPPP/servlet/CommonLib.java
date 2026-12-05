@@ -27,12 +27,18 @@ import jakarta.enterprise.context.RequestScoped;
 import java.io.IOException;
 import javax.imageio.ImageIO;
 import java.awt.Image;
+import java.awt.Graphics2D;
+import java.awt.geom.AffineTransform;
 import java.awt.image.BufferedImage;
 import ws.schild.jave.Encoder;
 import ws.schild.jave.MultimediaObject;
 import ws.schild.jave.encode.EncodingAttributes;
 import ws.schild.jave.encode.VideoAttributes;
 import ws.schild.jave.info.VideoSize;
+
+import com.drew.imaging.ImageMetadataReader;
+import com.drew.metadata.Metadata;
+import com.drew.metadata.exif.ExifIFD0Directory;
 
 /**
  * Lllll
@@ -404,6 +410,23 @@ public class CommonLib
           log.warning("doFileUploadPic Exception detected. " + e.getMessage());
       }
 
+      // Correct EXIF orientation (same logic as Android ImageHelper) so phone photos are not sideways
+      if (uploadedFile != null && uploadedFile.exists()) {
+        try {
+          int rotation = getExifRotation(uploadedFile);
+          if (rotation != 0) {
+            BufferedImage original = ImageIO.read(uploadedFile);
+            if (original != null) {
+              BufferedImage rotated = rotateImage(original, rotation);
+              ImageIO.write(rotated, "jpg", uploadedFile);
+              log.info("Corrected EXIF orientation by " + rotation + " degrees for " + uploadedFile.getName());
+            }
+          }
+        } catch (Exception e) {
+          log.warning("EXIF orientation correction failed: " + e.getMessage());
+        }
+      }
+
       if (uploadedFile != null ) {
         try {
           BufferedImage bimg = ImageIO.read(uploadedFile);
@@ -457,5 +480,59 @@ public class CommonLib
         }
       }
 
+    }
+
+    /**
+     * Read EXIF orientation and return the degrees to rotate (0, 90, 180, 270).
+     * Mirrors the logic in Android ImageHelper.getExifRotation.
+     */
+    private int getExifRotation(File file) {
+        try {
+            Metadata metadata = ImageMetadataReader.readMetadata(file);
+            ExifIFD0Directory directory = metadata.getFirstDirectoryOfType(ExifIFD0Directory.class);
+            if (directory != null && directory.containsTag(ExifIFD0Directory.TAG_ORIENTATION)) {
+                int orientation = directory.getInt(ExifIFD0Directory.TAG_ORIENTATION);
+                switch (orientation) {
+                    case 6:  // ORIENTATION_ROTATE_90
+                        return 90;
+                    case 3:  // ORIENTATION_ROTATE_180
+                        return 180;
+                    case 8:  // ORIENTATION_ROTATE_270
+                        return 270;
+                    default:
+                        return 0;
+                }
+            }
+        } catch (Exception e) {
+            log.warning("Failed to read EXIF data: " + e.getMessage());
+        }
+        return 0;
+    }
+
+    /**
+     * Rotate a BufferedImage by the given number of degrees (clockwise).
+     */
+    private BufferedImage rotateImage(BufferedImage image, int degrees) {
+        if (degrees == 0 || image == null) {
+            return image;
+        }
+
+        double rads = Math.toRadians(degrees);
+        double sin = Math.abs(Math.sin(rads));
+        double cos = Math.abs(Math.cos(rads));
+        int w = image.getWidth();
+        int h = image.getHeight();
+        int newWidth = (int) Math.floor(w * cos + h * sin);
+        int newHeight = (int) Math.floor(h * cos + w * sin);
+
+        BufferedImage rotated = new BufferedImage(newWidth, newHeight, image.getType());
+        Graphics2D g2d = rotated.createGraphics();
+        AffineTransform at = new AffineTransform();
+        at.translate((newWidth - w) / 2.0, (newHeight - h) / 2.0);
+        at.rotate(rads, w / 2.0, h / 2.0);
+        g2d.setTransform(at);
+        g2d.drawImage(image, 0, 0, null);
+        g2d.dispose();
+        return rotated;
     }
 }
