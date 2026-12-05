@@ -49,6 +49,7 @@
         <version.surefire.plugin>3.2.5</version.surefire.plugin>
         <version.war.plugin>3.4.0</version.war.plugin>
 	<version.twilio.sdk>11.3.1</version.twilio.sdk>
+        <version.metadata-extractor>2.19.0</version.metadata-extractor>
         <maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.target>17</maven.compiler.target>
         <maven.compiler.release>17</maven.compiler.release>
@@ -213,6 +214,11 @@
 		<version>${version.twilio.sdk}</version>
 		<scope>compile</scope>
 	    </dependency>
+            <dependency>
+                <groupId>com.drewnoakes</groupId>
+                <artifactId>metadata-extractor</artifactId>
+                <version>${version.metadata-extractor}</version>
+            </dependency>
         </dependencies>
     </dependencyManagement>
 
