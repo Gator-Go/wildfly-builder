@@ -14,7 +14,7 @@
 
     <div class="pojo-font">
        <font class="pojo-font">File Path:</font>
-       <input type='file' id='filePath' name='filePath' value='' size='100' maxlength='100' class="pojo-form-input-field">
+       <input type='file' id='filePath' name='filePath' accept="image/*" value='' size='100' maxlength='100' class="pojo-form-input-field">
     <br /><br /></div>
     
     <button class='btnUpload' id="UploadSubmit" onclick='goUploadAction();'>Upload</button>
