@@ -54,6 +54,22 @@ if (role == null)
     height: auto !important;
     display: block !important;
   }
+  /* Keep video indicators left and right of the thumbnail (do not stack vertically) */
+  table.mobile-stack td a:has(img[alt="video"]) {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 0 !important;
+    flex-wrap: nowrap !important;
+  }
+  table.mobile-stack td a:has(img[alt="video"]) img {
+    display: inline-block !important;
+    height: 150px !important;
+    width: auto !important;
+    max-width: none !important;
+    vertical-align: middle !important;
+  }
 }
 </style>
 
