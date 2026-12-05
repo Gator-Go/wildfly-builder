@@ -5,25 +5,15 @@
 String httpRoot = System.getProperty("com.sw-builder.sync.app.http-root");
 %>
 
-<div class='pojo-section'>
-      <div class='pojo-section-header'>Home Page</div>
-      <div class='pojo-section-body'>
-	<H3>Your Apps:</H3><br>
-
-	<table class="pojo_tablestyle">
-        <tr>
-           <th width="33%"></th>
-           <th width="33%"></th>
-           <th width="33%"></th>
-        </tr>
-
-	<tr>
-
+<section class="section">
+  <h2 class="section-header">Home Page</h2>
+  <div class="pojo-section-body">
+    <h3>Your Apps</h3>
+    <div class="app-grid">
 ___JSP_HOME_URLS___
+    </div>
 
-	</tr>
-	</table>
-	<H3>Software Builder Home:</H3><br>
+    <h3 style="margin-top:2rem;">Software Builder Home</h3>
 
 <style>
   .swb-header-link {
@@ -42,14 +32,14 @@ ___JSP_HOME_URLS___
   }
   .swb-header-content {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 1.4rem;
-    flex-wrap: wrap;
+    gap: 1rem;
+    text-align: center;
   }
   .swb-header-content img {
     height: 72px;
     width: auto;
-    flex-shrink: 0;
   }
   .swb-header-text h1 {
     margin: 0 0 0.15rem 0;
@@ -74,6 +64,5 @@ ___JSP_HOME_URLS___
     </div>
   </div>
 </a>
-
-      </div>
-</div>
+  </div>
+</section>

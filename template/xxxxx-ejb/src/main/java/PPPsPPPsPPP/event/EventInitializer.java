@@ -56,13 +56,13 @@ public class EventInitializer {
 	    Collection<EventParameter> eventParameterColl = new ArrayList<EventParameter>();
 
 	    EventParameter eventParameter = new EventParameter();
-	    eventParameter.setRequired(new Boolean("true"));
+	    eventParameter.setRequired(Boolean.valueOf("true"));
 	    eventParameter.setName("key");
 	    eventParameter.setDescription("key name of the system setting");
 	    eventParameterColl.add(eventParameter);
 
 	    EventParameter eventParameter2 = new EventParameter();
-	    eventParameter2.setRequired(new Boolean("true"));
+	    eventParameter2.setRequired(Boolean.valueOf("true"));
 	    eventParameter2.setName("value");
 	    eventParameter2.setDescription("value of the new system setting");
 	    eventParameterColl.add(eventParameter2);
@@ -85,25 +85,25 @@ public class EventInitializer {
 	    Collection<EventParameter> eventParameterColl = new ArrayList<EventParameter>();
 
 	    EventParameter eventParameter = new EventParameter();
-	    eventParameter.setRequired(new Boolean("true"));
+	    eventParameter.setRequired(Boolean.valueOf("true"));
 	    eventParameter.setName("To");
 	    eventParameter.setDescription("enter emails to send to, must be comma separated");
 	    eventParameterColl.add(eventParameter);
 
 	    EventParameter eventParameter2 = new EventParameter();
-	    eventParameter2.setRequired(new Boolean("false"));
+	    eventParameter2.setRequired(Boolean.valueOf("false"));
 	    eventParameter2.setName("Cc");
 	    eventParameter2.setDescription("enter the emails to copy to, must be comma separated");
 	    eventParameterColl.add(eventParameter2);
 
 	    EventParameter eventParameter3 = new EventParameter();
-	    eventParameter3.setRequired(new Boolean("false"));
+	    eventParameter3.setRequired(Boolean.valueOf("false"));
 	    eventParameter3.setName("Bcc");
 	    eventParameter3.setDescription("enter the emails to blind copy to, must be comma separated");
 	    eventParameterColl.add(eventParameter3);
 
 	    EventParameter eventParameter4 = new EventParameter();
-	    eventParameter4.setRequired(new Boolean("true"));
+	    eventParameter4.setRequired(Boolean.valueOf("true"));
 	    eventParameter4.setName("Subject");
 	    eventParameter4.setDescription("enter the email subject");
 	    eventParameterColl.add(eventParameter4);
@@ -126,7 +126,7 @@ public class EventInitializer {
 	    Collection<EventParameter> eventParameterColl = new ArrayList<EventParameter>();
 
 	    EventParameter eventParameter = new EventParameter();
-	    eventParameter.setRequired(new Boolean("true"));
+	    eventParameter.setRequired(Boolean.valueOf("true"));
 	    eventParameter.setName("To");
 	    eventParameter.setDescription("enter phone # to send to, must start with +");
 	    eventParameterColl.add(eventParameter);

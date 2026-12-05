@@ -69,15 +69,15 @@ ___INJECT_SERVICE_TAG_OPTIONS___
         SimpleDateFormat formatDate = new SimpleDateFormat (FormatDateStr);
         SimpleDateFormat formatDateTime = new SimpleDateFormat (FormatDateTimeStr);
 
-        yyyyy.setId(new Long(req.getParameter("id")));
-        yyyyy.setDeviceId(new Long(req.getParameter("deviceId")));
-        yyyyy.setYyyyyId(new Long(req.getParameter("yyyyyId")));
+        yyyyy.setId(Long.valueOf(req.getParameter("id")));
+        yyyyy.setDeviceId(Long.valueOf(req.getParameter("deviceId")));
+        yyyyy.setYyyyyId(Long.valueOf(req.getParameter("yyyyyId")));
         try {
             yyyyy.setLastUpdate(formatDate.parse(req.getParameter("lastUpdate")));
         } catch(ParseException e) {
             yyyyy.setLastUpdate(new Date());
         }
-        yyyyy.setDeleteFlag(new Boolean(req.getParameter("deleteFlag")));
+        yyyyy.setDeleteFlag(Boolean.valueOf(req.getParameter("deleteFlag")));
 
 ___SET_REQUEST_STRING___
 ___SET_REQUEST_ENUM___
@@ -132,7 +132,7 @@ ___SET_SEARCH_ONE2MANY_CHILD_ALERT___
 
        if ((req.getParameter("deleteFlag") == null || req.getParameter("deleteFlag").trim().isEmpty()) == false) {
            boolean deleteFlagBool = Boolean.parseBoolean(req.getParameter("deleteFlag").trim());
-           yyyyy.setDeleteFlag(new Boolean(deleteFlagBool));
+           yyyyy.setDeleteFlag(Boolean.valueOf(deleteFlagBool));
        }
 
        return okFlag;

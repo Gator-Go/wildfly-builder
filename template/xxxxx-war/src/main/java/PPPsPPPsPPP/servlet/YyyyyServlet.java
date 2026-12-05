@@ -119,20 +119,20 @@ ___SET_FUNC_ID_NULL_ONE2MANY_PARENT_ALERT___
         }
 
 	int RowsToPage = RowsPage.intValue();
-        Integer page = new Integer(1);
+        Integer page = Integer.valueOf(1);
         String pageStr = (String) req.getSession().getAttribute("yyyyyPage");
         if (pageStr != null)
-           page = new Integer(pageStr);
+           page = Integer.valueOf(pageStr);
         int nbrOfPages = count.intValue() / RowsToPage;
         if (count.intValue() % RowsToPage > 0)
            nbrOfPages++;
 
         if (subOp.equals("nextPage")) {
-           page = new Integer(page.intValue() + 1);
+           page = Integer.valueOf(page.intValue() + 1);
            req.getSession().setAttribute("yyyyyPage", page.toString());
         }
         if (subOp.equals("previousPage")) {
-           page = new Integer(page.intValue() - 1);
+           page = Integer.valueOf(page.intValue() - 1);
            req.getSession().setAttribute("yyyyyPage", page.toString());
         }
 
@@ -177,7 +177,7 @@ ___LIST_FUNC_ONE2MANY_CHILD_ALERT___
 ___SET_FUNC_ID_NULL_ONE2MANY_PARENT___
 ___SET_FUNC_ID_NULL_ONE2MANY_PARENT_ALERT___
 
-        Long id = new Long(req.getParameter("id"));
+        Long id = Long.valueOf(req.getParameter("id"));
         Yyyyy yyyyy = yyyyyService.getYyyyy(id);
 
 ___LOAD_DSP_ONE2MANY_CHILD___
@@ -289,7 +289,7 @@ ___GET_FUNC_LIST_ONE2MANY_CHILD_ALERT___
     */
     public void doYyyyyEdit(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 
-        Long id = new Long(req.getParameter("id"));
+        Long id = Long.valueOf(req.getParameter("id"));
         Yyyyy yyyyy = yyyyyService.getYyyyy(id);
         req.setAttribute("yyyyy", yyyyy);
 ___LOAD_ENUM_ATTRIBUTE___
@@ -322,7 +322,7 @@ ___GET_FUNC_ID_ONE2MANY_CHILD_ALERT___
     public void doYyyyyEditAction(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 
         req.setAttribute("mode", "edit");
-        Long id = new Long(req.getParameter("id"));
+        Long id = Long.valueOf(req.getParameter("id"));
         Yyyyy yyyyy = yyyyyService.getYyyyy(id);
 
         if (yyyyyDataHelper.loadYyyyy(yyyyy, req) == false)
@@ -383,7 +383,7 @@ ___GET_FUNC_LIST_ONE2MANY_CHILD_ALERT___
     */
     public void doYyyyyDelete(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 
-        Long id = new Long(req.getParameter("id"));
+        Long id = Long.valueOf(req.getParameter("id"));
         Yyyyy yyyyy = yyyyyService.getYyyyy(id);
         req.setAttribute("yyyyy", yyyyy);
 
@@ -415,7 +415,7 @@ ___SHOW_MAP_CURRENT_LOC___
     */
     public void doYyyyyDeleteAction(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 
-        Long id = new Long(req.getParameter("id"));
+        Long id = Long.valueOf(req.getParameter("id"));
 
         String result = yyyyyService.deleteYyyyyFlag(id);
         if (!result.equals("success"))

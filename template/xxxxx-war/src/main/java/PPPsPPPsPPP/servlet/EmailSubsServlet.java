@@ -90,7 +90,7 @@ public class EmailSubsServlet extends HttpServlet {
 
     public void doViewEmailSubs(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 
-        Long userEmailId = new Long(req.getParameter("id"));
+        Long userEmailId = Long.valueOf(req.getParameter("id"));
         UserEmail userEmail = EmailSubsService.getUserEmail(userEmailId);
 
         req.setAttribute("emailSubs", userEmail);
@@ -175,7 +175,7 @@ public class EmailSubsServlet extends HttpServlet {
 
     public void doEditEmailSubs(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 
-        Long userEmailId = new Long(req.getParameter("id"));
+        Long userEmailId = Long.valueOf(req.getParameter("id"));
         UserEmail userEmail = EmailSubsService.getUserEmail(userEmailId);
         dataHelper.loadEmailSubsFormData(userEmail, req);
         dataHelper.loadEventEmailSubsData(req);
@@ -206,7 +206,7 @@ public class EmailSubsServlet extends HttpServlet {
             return;
         }
 
-        Long userEmailId = new Long(req.getParameter("id"));
+        Long userEmailId = Long.valueOf(req.getParameter("id"));
         UserEmail userEmail = EmailSubsService.getUserEmail(userEmailId);
 
         dataHelper.loadUserEmail(userEmail, req);
@@ -233,7 +233,7 @@ public class EmailSubsServlet extends HttpServlet {
     */
     public void doDeleteEmailSubs(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 
-        Long userEmailId = new Long(req.getParameter("id"));
+        Long userEmailId = Long.valueOf(req.getParameter("id"));
         UserEmail userEmail = EmailSubsService.getUserEmail(userEmailId);
         req.setAttribute("emailSubs", userEmail);
 
@@ -251,7 +251,7 @@ public class EmailSubsServlet extends HttpServlet {
     */
     public void doDeleteEmailSubsAction(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 
-        Long userEmailId = new Long(req.getParameter("id"));
+        Long userEmailId = Long.valueOf(req.getParameter("id"));
 
         String result = EmailSubsService.deleteUserEmail(userEmailId);
         if (!result.equals("Success"))
