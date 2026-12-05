@@ -11,6 +11,24 @@ if (role == null)
 %>
 
 <style>
+/* Keep video indicators left and right of the thumbnail on all screen sizes */
+table.pojo_tablestyle td a:has(img[alt="video"]) {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 0 !important;
+  flex-wrap: nowrap !important;
+  white-space: nowrap !important;
+}
+table.pojo_tablestyle td a:has(img[alt="video"]) img {
+  display: inline-block !important;
+  height: 150px !important;
+  width: auto !important;
+  max-width: none !important;
+  vertical-align: middle !important;
+}
+
 /* Force mobile card layout — injected so it always applies */
 @media (max-width: 768px) {
   table.mobile-stack {
@@ -54,21 +72,12 @@ if (role == null)
     height: auto !important;
     display: block !important;
   }
-  /* Keep video indicators left and right of the thumbnail (do not stack vertically) */
-  table.mobile-stack td a:has(img[alt="video"]) {
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: center !important;
-    justify-content: flex-start !important;
-    gap: 0 !important;
-    flex-wrap: nowrap !important;
-  }
+  /* Override the general img block rule for the video row */
   table.mobile-stack td a:has(img[alt="video"]) img {
     display: inline-block !important;
     height: 150px !important;
     width: auto !important;
     max-width: none !important;
-    vertical-align: middle !important;
   }
 }
 </style>
