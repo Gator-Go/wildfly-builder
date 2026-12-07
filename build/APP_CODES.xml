@@ -1,1 +1,152 @@
-PLACEHOLDER
+<appCodes>
+
+  <appCode codeKey='___FUNC_LIST_CTL_ONE2MANY_CHILD___' codeType='One2ManyChild'>
+    <code indent='8'>YYYYY_FFFFF_LIST("YyyyyFffffList",YyyyyServlet.class,"doYyyyyFffffList","___JSP_SET_SEQ___","x","list/YyyyyParentList.jsp","blank.jsp"),</code>
+  </appCode>
+  <appCode codeKey='___FUNC_LIST_CTL_ONE2MANY_CHILD_ALERT___' codeType='One2ManyChildAlert'>
+    <code indent='8'>YYYYY_FFFFF_LIST("YyyyyFffffList",YyyyyServlet.class,"doYyyyyFffffList","___JSP_SET_SEQ___","x","list/YyyyyParentList.jsp","blank.jsp"),</code>
+  </appCode>
+  <appCode codeKey='___FUNC_UPLOAD_CAMERA___' codeType='Camera'>
+    <code indent='8'>YYYYY_FFFFF_UPLOAD("YyyyyFffffUpload",YyyyyServlet.class,"doYyyyyFffffUpload","___JSP_SET_SEQ___","x","FileUpload.jsp","blank.jsp"),</code>
+  </appCode>
+  <appCode codeKey='___FUNC_UPLOAD_ACTION_CAMERA___' codeType='Camera'>
+    <code indent='8'>YYYYY_FFFFF_UPLOAD_ACTION("YyyyyFffffUploadAction",YyyyyServlet.class,"doYyyyyFffffUploadAction","___JSP_SET_SEQ___","x","FileUpload.jsp","blank.jsp"),</code>
+  </appCode>
+  <appCode codeKey='___FUNC_UPLOAD_SYNC_CAMERA___' codeType='Camera'>
+    <code indent='8'>YYYYY_FFFFF_UPLOAD_SYNC("YyyyyFffffUploadSync",YyyyyServlet.class,"doYyyyyFffffUploadSync","___JSP_SET_SEQ___","x","blank.jsp","blank.jsp"),</code>
+    <code indent='8'>YYYYY_FFFFF_PICTHUMB_SYNC("YyyyyFffffThumbSync",YyyyyServlet.class,"doYyyyyFffffThumbSync","___JSP_SET_SEQ___","x","blank.jsp","blank.jsp"),</code>
+  </appCode>
+  <appCode codeKey='___FUNC_UPLOAD_VIDEO___' codeType='Video'>
+    <code indent='8'>YYYYY_FFFFF_UPLOAD("YyyyyFffffUpload",YyyyyServlet.class,"doYyyyyFffffUpload","___JSP_SET_SEQ___","x","FileUpload.jsp","blank.jsp"),</code>
+  </appCode>
+  <appCode codeKey='___FUNC_UPLOAD_ACTION_VIDEO___' codeType='Video'>
+    <code indent='8'>YYYYY_FFFFF_UPLOAD_ACTION("YyyyyFffffUploadAction",YyyyyServlet.class,"doYyyyyFffffUploadAction","___JSP_SET_SEQ___","x","FileUpload.jsp","blank.jsp"),</code>
+  </appCode>
+  <appCode codeKey='___FUNC_UPLOAD_SYNC_VIDEO___' codeType='Video'>
+    <code indent='8'>YYYYY_FFFFF_UPLOAD_SYNC("YyyyyFffffUploadSync",YyyyyServlet.class,"doYyyyyFffffUploadSync","___JSP_SET_SEQ___","x","blank.jsp","blank.jsp"),</code>
+    <code indent='8'>YYYYY_FFFFF_VIDTHUMB_SYNC("YyyyyFffffVidThumbSync",YyyyyServlet.class,"doYyyyyFffffVidThumbSync","___JSP_SET_SEQ___","x","blank.jsp","blank.jsp"),</code>
+  </appCode>
+  <appCode codeKey='___FUNC_UPLOAD_THUMBNAIL___' codeType='Thumbnail'>
+    <code indent='8'>YYYYY_FFFFF_UPLOAD("YyyyyFffffUpload",YyyyyServlet.class,"doYyyyyFffffUpload","___JSP_SET_SEQ___","x","FileUpload.jsp","blank.jsp"),</code>
+  </appCode>
+  <appCode codeKey='___FUNC_UPLOAD_ACTION_THUMBNAIL___' codeType='Thumbnail'>
+    <code indent='8'>YYYYY_FFFFF_UPLOAD_ACTION("YyyyyFffffUploadAction",YyyyyServlet.class,"doYyyyyFffffUploadAction","___JSP_SET_SEQ___","x","FileUpload.jsp","blank.jsp"),</code>
+  </appCode>
+  <appCode codeKey='___FUNC_UPLOAD_SYNC_THUMBNAIL___' codeType='Thumbnail'>
+    <code indent='8'>YYYYY_FFFFF_UPLOAD_SYNC("YyyyyFffffUploadSync",YyyyyServlet.class,"doYyyyyFffffUploadSync","___JSP_SET_SEQ___","x","blank.jsp","blank.jsp"),</code>
+  </appCode>
+  <appCode codeKey='___FUNC_UPLOAD_POST___' codeType='Post'>
+    <code indent='8'>YYYYY_FFFFF_UPLOAD("YyyyyFffffUpload",YyyyyServlet.class,"doYyyyyFffffUpload","___JSP_SET_SEQ___","x","FileUpload.jsp","blank.jsp"),</code>
+  </appCode>
+  <appCode codeKey='___FUNC_UPLOAD_ACTION_POST___' codeType='Post'>
+    <code indent='8'>YYYYY_FFFFF_UPLOAD_ACTION("YyyyyFffffUploadAction",YyyyyServlet.class,"doYyyyyFffffUploadAction","___JSP_SET_SEQ___","x","FileUpload.jsp","blank.jsp"),</code>
+  </appCode>
+  <appCode codeKey='___FUNC_UPLOAD_SYNC_POST___' codeType='Post'>
+    <code indent='8'>YYYYY_FFFFF_UPLOAD_SYNC("YyyyyFffffUploadSync",YyyyyServlet.class,"doYyyyyFffffUploadSync","___JSP_SET_SEQ___","x","blank.jsp","blank.jsp"),</code>
+    <code indent='8'>YYYYY_FFFFF_THUMB_SYNC("YyyyyFffffThumbSync",YyyyyServlet.class,"doYyyyyFffffThumbSync","___JSP_SET_SEQ___","x","blank.jsp","blank.jsp"),</code>
+  </appCode>
+
+
+
+  <appCode codeKey='___LIST_FUNC_ONE2MANY_CHILD___' codeType='One2ManyChild'>
+    <code indent='4'>public void doYyyyyFffffList(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {</code>
+    <code indent='8'>Long id = null;</code>
+    <code indent='8'>String YyyyyFffffId = (String)req.getSession().getAttribute("YyyyyFffffId");</code>
+    <code indent='8'>if (YyyyyFffffId == null) {</code>
+    <code indent='12'>id = new Long(req.getParameter("id"));</code>
+    <code indent='12'>req.getSession().setAttribute("YyyyyFffffId", req.getParameter("id"));</code>
+    <code indent='8'>} else {</code>
+    <code indent='12'>id = new Long(YyyyyFffffId);</code>
+    <code indent='8'>}</code>
+    <code indent='0'></code>
+    <code indent='8'>Fffff fffff = fffffService.getFffff(id);</code>
+    <code indent='8'>ListLLLLLYyyyyGGGGG yyyyys = (ListLLLLLYyyyyGGGGG) fffff.getYyyyy();</code>
+    <code indent='8'>req.setAttribute("id", fffff.getId().toString());</code>
+    <code indent='8'>req.setAttribute("displayString", fffffString.getString(fffff));</code>
+    <code indent='8'>req.setAttribute("yyyyys", yyyyys);</code>
+    <code indent='8'>req.setAttribute("opBack", "FffffList");</code>
+    <code indent='8'>req.setAttribute("formatDateStr", FormatDateStr);</code>
+    <code indent='8'>req.setAttribute("formatDateTimeStr", FormatDateTimeStr);</code>
+    <code indent='8'>req.setAttribute("op", "YyyyyFffffList");</code>
+    <code indent='4'>}</code>
+  </appCode>
+  <appCode codeKey='___LIST_FUNC_ONE2MANY_CHILD_ALERT___' codeType='One2ManyChildAlert'>
+    <code indent='4'>public void doYyyyyFffffList(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {</code>
+    <code indent='8'>Long id = null;</code>
+    <code indent='8'>String YyyyyFffffId = (String)req.getSession().getAttribute("YyyyyFffffId");</code>
+    <code indent='8'>if (YyyyyFffffId == null) {</code>
+    <code indent='12'>id = new Long(req.getParameter("id"));</code>
+    <code indent='12'>req.getSession().setAttribute("YyyyyFffffId", req.getParameter("id"));</code>
+    <code indent='8'>} else {</code>
+    <code indent='12'>id = new Long(YyyyyFffffId);</code>
+    <code indent='8'>}</code>
+    <code indent='0'></code>
+    <code indent='8'>XxxxxFffff xxxxxFffff = xxxxxFffffService.getXxxxxFffff(id);</code>
+    <code indent='8'>ListLLLLLYyyyyGGGGG yyyyys = (ListLLLLLYyyyyGGGGG) fffff.getYyyyy();</code>
+    <code indent='8'>req.setAttribute("id", fffff.getId().toString());</code>
+    <code indent='8'>req.setAttribute("displayString", fffffString.getString(fffff));</code>
+    <code indent='8'>req.setAttribute("yyyyys", yyyyys);</code>
+    <code indent='8'>req.setAttribute("opBack", "FffffList");</code>
+    <code indent='8'>req.setAttribute("formatDateStr", FormatDateStr);</code>
+    <code indent='8'>req.setAttribute("formatDateTimeStr", FormatDateTimeStr);</code>
+    <code indent='8'>req.setAttribute("op", "YyyyyFffffList");</code>
+    <code indent='4'>}</code>
+  </appCode>
+
+  <appCode codeKey='___UPLOAD_FUNC_CAMERA___' codeType='Camera'>
+    <code indent='4'>public void doYyyyyFffffUpload(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {</code>
+    <code indent='8'>Yyyyy yyyyy = new Yyyyy();</code>
+    <code indent='8'>boolean ret = yyyyyDataHelper.loadYyyyy(yyyyy, req);</code>
+    <code indent='8'>req.getSession().setAttribute("yyyyySave", yyyyy);</code>
+    <code indent='8'>req.setAttribute("op", "YyyyyFffffUpload");</code>
+    <code indent='8'>req.setAttribute("mode", req.getParameter("mode"));</code>
+    <code indent='8'>req.setAttribute("uploadTitle", "Upload Fffff");</code>
+    <code indent='8'>req.setAttribute("opUploadAction", "YyyyyFffffUploadAction");</code>
+    <code indent='4'>}</code>
+  </appCode>
+
+  <appCode codeKey='___UPLOAD_FUNC_CAMERA_ACTION___' codeType='Camera'>
+    <code indent='4'>public void doYyyyyFffffUploadAction(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {</code>
+    <code indent='8'>Yyyyy yyyyy = (Yyyyy) req.getSession().getAttribute("yyyyySave");</code>
+    <code indent='8'>String noUpload = req.getParameter("noUpload");</code>
+    <code indent='8'>if (noUpload == null) {</code>
+    <code indent='12'>commonLib.doFileUploadPic(req);</code>
+    <code indent='12'>String filePath = (String)req.getAttribute("filePath");</code>
+    <code indent='12'>if (filePath == null || filePath.isEmpty()) {</code>
+    <code indent='16'>req.setAttribute("msg", "Fffff Not Uploaded");</code>
+    <code indent='16'>req.setAttribute("op", "YyyyyFffffUpload");</code>
+    <code indent='16'>req.setAttribute("mode", req.getParameter("mode"));</code>
+    <code indent='16'>req.setAttribute("uploadTitle", "Upload Fffff");</code>
+    <code indent='16'>req.setAttribute("opUploadAction", "YyyyyFffffUploadAction");</code>
+    <code indent='16'>return;</code>
+    <code indent='12'>}</code>
+    <code indent='12'>yyyyy.setFffffTempName(filePath);</code>
+    <code indent='8'>}</code>
+    <code indent='8'>req.setAttribute("yyyyy", yyyyy);</code>
+    <code indent='8'>req.setAttribute("opBack", "YyyyyList");</code>
+    <code indent='8'>req.setAttribute("formatDateStr", FormatDateStr);</code>
+    <code indent='8'>req.setAttribute("formatDateTimeStr", FormatDateTimeStr);</code>
+    <code indent='0'>___LOAD_ENUM_ATTRIBUTE___</code>
+    <code indent='0'>___LOAD_TAG_ATTRIBUTE___</code>
+    <code indent='0'>___LOAD_OPTION_EDIT_ONE2MANY_CHILD___</code>
+    <code indent='0'>___GET_FUNC_ID_ONE2MANY_CHILD___</code>
+    <code indent='0'>___LOAD_OPTION_EDIT_ONE2MANY_CHILD_ALERT___</code>
+    <code indent='0'>___GET_FUNC_ID_ONE2MANY_CHILD_ALERT___</code>
+    <code indent='8'>String mode = req.getParameter("mode");</code>
+    <code indent='8'>if (mode.equals("add")) {</code>
+    <code indent='12'>req.setAttribute("op", "YyyyyAdd");</code>
+    <code indent='12'>req.setAttribute("opAction", "YyyyyAddAction");</code>
+    <code indent='12'>req.setAttribute("mode", mode);</code>
+    <code indent='8'>} else {</code>
+    <code indent='12'>req.setAttribute("op", "YyyyyEdit");</code>
+    <code indent='12'>req.setAttribute("opAction", "YyyyyEditAction");</code>
+    <code indent='12'>req.setAttribute("mode", mode);</code>
+    <code indent='8'>}</code>
+    <code indent='4'>}</code>
+  </appCode>
+
+  <appCode codeKey='___UPLOAD_FUNC_CAMERA_SYNC___' codeType='Camera'>
+    <code indent='4'>public void doYyyyyFffffUploadSync(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {</code>
+    <code indent='8'>String cloudId = req.getParameter("cloudId");</code>
+    <code indent='8'>String fffffVersion = req.getParameter("fffffVersion");</code>
+    <code indent=[+302373 bytes at .content[1].resource.text]
