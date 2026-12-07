@@ -29,6 +29,42 @@ table.pojo_tablestyle td a:has(img[alt="video"]) img {
   vertical-align: middle !important;
 }
 
+/* CLOB / long text columns get the remaining space */
+table.pojo_tablestyle th.list-clob,
+table.pojo_tablestyle td.list-clob {
+  width: auto !important;
+  min-width: 280px;
+  max-width: none;
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+table.pojo_tablestyle td.list-clob strong,
+table.pojo_tablestyle td.list-clob {
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+/* Action column: only as wide as the buttons, stacked vertically */
+table.pojo_tablestyle th:last-child,
+table.pojo_tablestyle td:last-child {
+  width: 1% !important;
+  white-space: nowrap !important;
+  text-align: center;
+  vertical-align: middle;
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+}
+table.pojo_tablestyle td:last-child .btn,
+table.pojo_tablestyle td:last-child a.btn {
+  display: block !important;
+  margin: 0.25rem auto !important;
+  width: 100%;
+  min-width: 72px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
 /* Force mobile card layout — injected so it always applies */
 @media (max-width: 768px) {
   table.mobile-stack {
@@ -66,6 +102,8 @@ table.pojo_tablestyle td a:has(img[alt="video"]) img {
   table.mobile-stack td:last-child {
     border-bottom: none !important;
     padding-top: 0.75rem !important;
+    width: 100% !important;
+    white-space: normal !important;
   }
   table.mobile-stack td img {
     max-width: 100% !important;
