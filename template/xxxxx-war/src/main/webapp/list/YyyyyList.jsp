@@ -1,4 +1,3 @@
-
 <%@ page language="java" contentType="text/html; charset=UTF-8"     pageEncoding="ISO-8859-1"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
@@ -23,10 +22,28 @@ table.pojo_tablestyle td a:has(img[alt="video"]) {
 }
 table.pojo_tablestyle td a:has(img[alt="video"]) img {
   display: inline-block !important;
-  height: 150px !important;
+  height: 120px !important;
   width: auto !important;
-  max-width: none !important;
+  max-width: 160px !important;
   vertical-align: middle !important;
+}
+
+/* Constrain all list thumbnails / images so columns stay narrow */
+table.pojo_tablestyle td img {
+  max-width: 160px !important;
+  max-height: 120px !important;
+  width: auto !important;
+  height: auto !important;
+  object-fit: contain;
+  display: inline-block;
+  vertical-align: middle;
+}
+table.pojo_tablestyle td:has(img) {
+  width: 1% !important;
+  white-space: nowrap !important;
+  text-align: center;
+  vertical-align: middle;
+  padding: 0.4rem 0.6rem !important;
 }
 
 /* CLOB / long text columns get the remaining space */
@@ -107,15 +124,17 @@ table.pojo_tablestyle td:last-child a.btn {
   }
   table.mobile-stack td img {
     max-width: 100% !important;
+    max-height: 180px !important;
     height: auto !important;
     display: block !important;
+    margin: 0 auto;
   }
   /* Override the general img block rule for the video row */
   table.mobile-stack td a:has(img[alt="video"]) img {
     display: inline-block !important;
-    height: 150px !important;
+    height: 120px !important;
     width: auto !important;
-    max-width: none !important;
+    max-width: 160px !important;
   }
 }
 </style>
