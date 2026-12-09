@@ -10,14 +10,41 @@ if (role == null)
 %>
 
 <style>
-/* Play overlay on video thumbnails */
-table.pojo_tablestyle a.video-thumb,
-table.pojo_tablestyle img.video-thumb-img {
-  position: relative;
-  display: inline-block;
+/* Play overlay centered on video thumbnails */
+table.pojo_tablestyle a.video-thumb {
+  position: relative !important;
+  display: inline-block !important;
   max-width: 200px;
+  line-height: 0;
 }
-table.pojo_tablestyle a.video-thumb::after,
+table.pojo_tablestyle a.video-thumb img,
+table.pojo_tablestyle img.video-thumb-img {
+  display: block !important;
+  max-width: 200px !important;
+  max-height: 150px !important;
+  height: auto !important;
+  width: auto !important;
+}
+table.pojo_tablestyle a.video-thumb::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 20px 0 20px 34px;
+  border-color: transparent transparent transparent rgba(255,255,255,0.92);
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.6));
+  pointer-events: none;
+  z-index: 3;
+}
+/* For Post type where class is on the img */
+table.pojo_tablestyle a:has(img.video-thumb-img) {
+  position: relative !important;
+  display: inline-block !important;
+}
 table.pojo_tablestyle a:has(img.video-thumb-img)::after {
   content: "";
   position: absolute;
@@ -27,11 +54,11 @@ table.pojo_tablestyle a:has(img.video-thumb-img)::after {
   width: 0;
   height: 0;
   border-style: solid;
-  border-width: 18px 0 18px 30px;
-  border-color: transparent transparent transparent rgba(255,255,255,0.9);
-  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.5));
+  border-width: 20px 0 20px 34px;
+  border-color: transparent transparent transparent rgba(255,255,255,0.92);
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.6));
   pointer-events: none;
-  z-index: 2;
+  z-index: 3;
 }
 
 /* Cap all list thumbnails / images at 200px wide */
@@ -89,12 +116,11 @@ table.pojo_tablestyle td:last-child a.btn {
   text-align: center;
 }
 
-/* Force mobile card layout — keep everything inside the card */
+/* Mobile card layout — keep content visible and inside the card */
 @media (max-width: 768px) {
   table.mobile-stack {
     display: block !important;
     width: 100% !important;
-    overflow: hidden !important;
   }
   table.mobile-stack thead {
     display: none !important;
@@ -114,8 +140,8 @@ table.pojo_tablestyle td:last-child a.btn {
     background: #ffffff !important;
     padding: 0.75rem !important;
     box-shadow: 0 4px 12px rgba(0,0,0,0.08) !important;
-    overflow: hidden !important;
     box-sizing: border-box;
+    overflow: visible !important;
   }
   table.mobile-stack td {
     display: block !important;
@@ -128,29 +154,39 @@ table.pojo_tablestyle td:last-child a.btn {
     word-break: break-word !important;
     overflow-wrap: anywhere !important;
     white-space: normal !important;
-    overflow: hidden !important;
+    overflow: visible !important;
     box-sizing: border-box;
   }
   table.mobile-stack td:last-child {
     border-bottom: none !important;
     padding-top: 0.75rem !important;
+    width: 100% !important;
   }
-  table.mobile-stack td img,
-  table.mobile-stack td a.video-thumb,
-  table.mobile-stack td img.video-thumb-img {
+  table.mobile-stack td img {
     max-width: 100% !important;
     max-height: 180px !important;
     width: auto !important;
     height: auto !important;
     display: block !important;
     margin: 0.4rem auto !important;
-    box-sizing: border-box;
+    visibility: visible !important;
+  }
+  table.mobile-stack td a.video-thumb {
+    display: block !important;
+    margin: 0 auto;
+    max-width: 100% !important;
+  }
+  table.mobile-stack td .btn,
+  table.mobile-stack td a.btn {
+    display: block !important;
+    width: 100% !important;
+    margin: 0.3rem 0 !important;
+    visibility: visible !important;
   }
   table.mobile-stack td.list-clob {
     max-width: 100% !important;
     white-space: normal !important;
     word-break: break-word !important;
-    overflow-wrap: anywhere !important;
   }
 }
 </style>
