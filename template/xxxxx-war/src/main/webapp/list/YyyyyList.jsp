@@ -119,6 +119,8 @@ table.pojo_tablestyle td:last-child a.btn {
     border-bottom: 1px dashed #e2e8f0 !important;
     word-break: break-word !important;
     overflow-wrap: anywhere !important;
+    white-space: normal !important;
+    max-width: none !important;
   }
   table.mobile-stack td:last-child {
     border-bottom: none !important;
@@ -126,14 +128,27 @@ table.pojo_tablestyle td:last-child a.btn {
     width: 100% !important;
     white-space: normal !important;
   }
+  /* Make sure regular pictures and video thumbs both show on mobile */
   table.mobile-stack td img {
     max-width: 100% !important;
     max-height: 200px !important;
+    width: auto !important;
     height: auto !important;
     display: block !important;
-    margin: 0 auto;
+    margin: 0.5rem auto !important;
+    visibility: visible !important;
+    opacity: 1 !important;
   }
-  /* Override the general img block rule for the video row */
+  table.mobile-stack td a {
+    display: block !important;
+    text-align: center;
+  }
+  /* Video group still compact on mobile */
+  table.mobile-stack td a:has(img[alt="video"]) {
+    display: inline-flex !important;
+    max-width: 100% !important;
+    justify-content: center;
+  }
   table.mobile-stack td a:has(img[alt="video"]) img {
     display: inline-block !important;
     height: auto !important;
