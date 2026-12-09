@@ -4731,8 +4731,8 @@
   </appCode>
   <appCode codeKey='___JSP_LIST_BODY_VIDEO___' codeType='Video'>
     <code indent='4'>LLLLLtdGGGGG</code>
-    <code indent='6'>LLLLLa href='LLLLLc:out value="MMMMM{viewURL}" /GGGGG'GGGGG</code>
-    <code indent='8'>LLLLLimg border="0" src="resources/gfx/vidIcon.jpg" alt="video" style="height:150px;"/GGGGGLLLLLimg border="0" src="LLLLL%= httpRoot %GGGGG/thumbnail/Yyyyy/Fffff/MMMMM{item.cloudId}VidThumbMMMMM{item.fffffVersion}.jpg" alt="Fffff" style="height:150px;"GGGGGLLLLLimg border="0" src="resources/gfx/vidIcon.jpg" alt="video" style="height:150px;"/GGGGG</code>
+    <code indent='6'>LLLLLa href='LLLLLc:out value="MMMMM{viewURL}" /GGGGG' class="video-thumb"GGGGG</code>
+    <code indent='8'>LLLLLimg src="LLLLL%= httpRoot %GGGGG/thumbnail/Yyyyy/Fffff/MMMMM{item.cloudId}VidThumbMMMMM{item.fffffVersion}.jpg" alt="Fffff" style="height:150px;"GGGGG</code>
     <code indent='6'>LLLLL/aGGGGG</code>
     <code indent='4'>LLLLL/tdGGGGG</code>
   </appCode>
@@ -4750,7 +4750,7 @@
     <code indent='10'>LLLLLimg src="LLLLL%= httpRoot %GGGGG/thumbnail/Yyyyy/Fffff/MMMMM{item.cloudId}PicThumbMMMMM{item.fffffVersion}.jpg" alt="Fffff" style="height:150px;"GGGGG</code>
     <code indent='8'>LLLLL/c:ifGGGGG</code>
     <code indent='8'>LLLLLc:if test="MMMMM{(item.fffffType eq 'vid')}"GGGGG</code>
-    <code indent='16'>LLLLLimg border="0" src="resources/gfx/vidIcon.jpg" alt="video" style="height:150px;"/GGGGGLLLLLimg border="0" src="LLLLL%= httpRoot %GGGGG/thumbnail/Yyyyy/Fffff/MMMMM{item.cloudId}VidThumbMMMMM{item.fffffVersion}.jpg" alt="Fffff" style="height:150px;"GGGGGLLLLLimg border="0" src="resources/gfx/vidIcon.jpg" alt="video" style="height:150px;"/GGGGG</code>
+    <code indent='10'>LLLLLimg src="LLLLL%= httpRoot %GGGGG/thumbnail/Yyyyy/Fffff/MMMMM{item.cloudId}VidThumbMMMMM{item.fffffVersion}.jpg" alt="Fffff" style="height:150px;" class="video-thumb-img"GGGGG</code>
     <code indent='8'>LLLLL/c:ifGGGGG</code>
     <code indent='6'>LLLLL/aGGGGG</code>
     <code indent='4'>LLLLL/tdGGGGG</code>
