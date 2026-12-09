@@ -10,24 +10,32 @@ if (role == null)
 %>
 
 <style>
-/* Keep video indicators left and right of the thumbnail on all screen sizes */
+/* Video indicator group: icons match thumbnail height */
 table.pojo_tablestyle td a:has(img[alt="video"]) {
   display: inline-flex !important;
   flex-direction: row !important;
   align-items: center !important;
-  justify-content: flex-start !important;
-  gap: 0 !important;
+  justify-content: center !important;
+  gap: 2px !important;
   flex-wrap: nowrap !important;
   white-space: nowrap !important;
-  max-width: 220px !important;
+  max-width: 240px !important;
 }
 table.pojo_tablestyle td a:has(img[alt="video"]) img {
   display: inline-block !important;
-  height: auto !important;
+  height: 150px !important;
   width: auto !important;
   max-width: 200px !important;
   max-height: 150px !important;
   vertical-align: middle !important;
+  object-fit: contain;
+}
+/* Video icons specifically same height as the thumb */
+table.pojo_tablestyle td a:has(img[alt="video"]) img[alt="video"] {
+  height: 150px !important;
+  width: auto !important;
+  max-height: 150px !important;
+  max-width: 40px !important;
   object-fit: contain;
 }
 
@@ -43,7 +51,7 @@ table.pojo_tablestyle td img {
 }
 table.pojo_tablestyle td:has(img) {
   width: 1% !important;
-  max-width: 220px !important;
+  max-width: 240px !important;
   white-space: nowrap !important;
   text-align: center;
   vertical-align: middle;
@@ -86,7 +94,7 @@ table.pojo_tablestyle td:last-child a.btn {
   text-align: center;
 }
 
-/* Force mobile card layout — injected so it always applies */
+/* Force mobile card layout */
 @media (max-width: 768px) {
   table.mobile-stack {
     display: block !important;
@@ -129,7 +137,6 @@ table.pojo_tablestyle td:last-child a.btn {
     width: 100% !important;
     white-space: normal !important;
   }
-  /* Force every thumbnail (picture or video) to be visible on mobile */
   table.mobile-stack td img {
     max-width: 200px !important;
     max-height: 150px !important;
@@ -140,26 +147,29 @@ table.pojo_tablestyle td:last-child a.btn {
     margin: 0.4rem auto !important;
     visibility: visible !important;
     opacity: 1 !important;
-    position: static !important;
   }
   table.mobile-stack td a {
     display: block !important;
     text-align: center;
     white-space: normal !important;
   }
-  /* Video group */
   table.mobile-stack td a:has(img[alt="video"]) {
     display: inline-flex !important;
     max-width: 100% !important;
     justify-content: center;
-    white-space: nowrap !important;
+    align-items: center;
   }
   table.mobile-stack td a:has(img[alt="video"]) img {
     display: inline-block !important;
-    height: auto !important;
+    height: 120px !important;
     width: auto !important;
-    max-width: 180px !important;
+    max-width: 160px !important;
     max-height: 120px !important;
+  }
+  table.mobile-stack td a:has(img[alt="video"]) img[alt="video"] {
+    height: 120px !important;
+    max-height: 120px !important;
+    max-width: 36px !important;
   }
 }
 </style>
