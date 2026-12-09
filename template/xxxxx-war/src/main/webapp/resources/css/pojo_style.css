@@ -334,9 +334,29 @@ nav, #tabs ul {
   /* Constrain images inside cells so they don't force horizontal layout */
   table.mobile-stack td img {
     max-width: 100% !important;
+    max-height: 200px !important;
     height: auto !important;
-    display: block;
-    margin: 0.25rem 0;
+    width: auto !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    margin: 0.5rem auto !important;
+    min-height: 40px !important;
+  }
+  table.mobile-stack td.list-clob {
+    max-width: 100% !important;
+    width: 100% !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+    overflow-wrap: anywhere !important;
+    overflow: hidden !important;
+  }
+  table.mobile-stack td .btn,
+  table.mobile-stack td a.btn {
+    display: block !important;
+    width: 100% !important;
+    visibility: visible !important;
+    margin: 0.3rem 0 !important;
   }
 
   .list-actions {
