@@ -10,33 +10,28 @@ if (role == null)
 %>
 
 <style>
-/* Video indicator group: icons match thumbnail height */
-table.pojo_tablestyle td a:has(img[alt="video"]) {
-  display: inline-flex !important;
-  flex-direction: row !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 2px !important;
-  flex-wrap: nowrap !important;
-  white-space: nowrap !important;
-  max-width: 240px !important;
+/* Play overlay on video thumbnails */
+table.pojo_tablestyle a.video-thumb,
+table.pojo_tablestyle img.video-thumb-img {
+  position: relative;
+  display: inline-block;
+  max-width: 200px;
 }
-table.pojo_tablestyle td a:has(img[alt="video"]) img {
-  display: inline-block !important;
-  height: 150px !important;
-  width: auto !important;
-  max-width: 200px !important;
-  max-height: 150px !important;
-  vertical-align: middle !important;
-  object-fit: contain;
-}
-/* Video icons specifically same height as the thumb */
-table.pojo_tablestyle td a:has(img[alt="video"]) img[alt="video"] {
-  height: 150px !important;
-  width: auto !important;
-  max-height: 150px !important;
-  max-width: 40px !important;
-  object-fit: contain;
+table.pojo_tablestyle a.video-thumb::after,
+table.pojo_tablestyle a:has(img.video-thumb-img)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 18px 0 18px 30px;
+  border-color: transparent transparent transparent rgba(255,255,255,0.9);
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.5));
+  pointer-events: none;
+  z-index: 2;
 }
 
 /* Cap all list thumbnails / images at 200px wide */
@@ -51,7 +46,7 @@ table.pojo_tablestyle td img {
 }
 table.pojo_tablestyle td:has(img) {
   width: 1% !important;
-  max-width: 240px !important;
+  max-width: 220px !important;
   white-space: nowrap !important;
   text-align: center;
   vertical-align: middle;
@@ -94,11 +89,12 @@ table.pojo_tablestyle td:last-child a.btn {
   text-align: center;
 }
 
-/* Force mobile card layout */
+/* Force mobile card layout — keep everything inside the card */
 @media (max-width: 768px) {
   table.mobile-stack {
     display: block !important;
     width: 100% !important;
+    overflow: hidden !important;
   }
   table.mobile-stack thead {
     display: none !important;
@@ -111,16 +107,20 @@ table.pojo_tablestyle td:last-child a.btn {
     display: flex !important;
     flex-direction: column !important;
     width: 100% !important;
+    max-width: 100% !important;
     margin: 0 0 1.25rem 0 !important;
     border: 1px solid #e2e8f0 !important;
     border-radius: 8px !important;
     background: #ffffff !important;
     padding: 0.75rem !important;
     box-shadow: 0 4px 12px rgba(0,0,0,0.08) !important;
+    overflow: hidden !important;
+    box-sizing: border-box;
   }
   table.mobile-stack td {
     display: block !important;
     width: 100% !important;
+    max-width: 100% !important;
     border: none !important;
     padding: 0.5rem 0.25rem !important;
     text-align: left !important;
@@ -128,48 +128,29 @@ table.pojo_tablestyle td:last-child a.btn {
     word-break: break-word !important;
     overflow-wrap: anywhere !important;
     white-space: normal !important;
-    max-width: none !important;
-    overflow: visible !important;
+    overflow: hidden !important;
+    box-sizing: border-box;
   }
   table.mobile-stack td:last-child {
     border-bottom: none !important;
     padding-top: 0.75rem !important;
-    width: 100% !important;
-    white-space: normal !important;
   }
-  table.mobile-stack td img {
-    max-width: 200px !important;
-    max-height: 150px !important;
+  table.mobile-stack td img,
+  table.mobile-stack td a.video-thumb,
+  table.mobile-stack td img.video-thumb-img {
+    max-width: 100% !important;
+    max-height: 180px !important;
     width: auto !important;
     height: auto !important;
-    min-height: 40px !important;
-    display: inline-block !important;
-    margin: 0.4rem auto !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-  }
-  table.mobile-stack td a {
     display: block !important;
-    text-align: center;
-    white-space: normal !important;
+    margin: 0.4rem auto !important;
+    box-sizing: border-box;
   }
-  table.mobile-stack td a:has(img[alt="video"]) {
-    display: inline-flex !important;
+  table.mobile-stack td.list-clob {
     max-width: 100% !important;
-    justify-content: center;
-    align-items: center;
-  }
-  table.mobile-stack td a:has(img[alt="video"]) img {
-    display: inline-block !important;
-    height: 120px !important;
-    width: auto !important;
-    max-width: 160px !important;
-    max-height: 120px !important;
-  }
-  table.mobile-stack td a:has(img[alt="video"]) img[alt="video"] {
-    height: 120px !important;
-    max-height: 120px !important;
-    max-width: 36px !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+    overflow-wrap: anywhere !important;
   }
 }
 </style>
