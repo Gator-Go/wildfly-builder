@@ -19,19 +19,22 @@ table.pojo_tablestyle td a:has(img[alt="video"]) {
   gap: 0 !important;
   flex-wrap: nowrap !important;
   white-space: nowrap !important;
+  max-width: 220px !important;
 }
 table.pojo_tablestyle td a:has(img[alt="video"]) img {
   display: inline-block !important;
-  height: 120px !important;
+  height: auto !important;
   width: auto !important;
-  max-width: 160px !important;
+  max-width: 200px !important;
+  max-height: 150px !important;
   vertical-align: middle !important;
+  object-fit: contain;
 }
 
-/* Constrain all list thumbnails / images so columns stay narrow */
+/* Cap all list thumbnails / images at 200px wide */
 table.pojo_tablestyle td img {
-  max-width: 160px !important;
-  max-height: 120px !important;
+  max-width: 200px !important;
+  max-height: 150px !important;
   width: auto !important;
   height: auto !important;
   object-fit: contain;
@@ -40,6 +43,7 @@ table.pojo_tablestyle td img {
 }
 table.pojo_tablestyle td:has(img) {
   width: 1% !important;
+  max-width: 220px !important;
   white-space: nowrap !important;
   text-align: center;
   vertical-align: middle;
@@ -124,7 +128,7 @@ table.pojo_tablestyle td:last-child a.btn {
   }
   table.mobile-stack td img {
     max-width: 100% !important;
-    max-height: 180px !important;
+    max-height: 200px !important;
     height: auto !important;
     display: block !important;
     margin: 0 auto;
@@ -132,9 +136,10 @@ table.pojo_tablestyle td:last-child a.btn {
   /* Override the general img block rule for the video row */
   table.mobile-stack td a:has(img[alt="video"]) img {
     display: inline-block !important;
-    height: 120px !important;
+    height: auto !important;
     width: auto !important;
-    max-width: 160px !important;
+    max-width: 200px !important;
+    max-height: 150px !important;
   }
 }
 </style>
