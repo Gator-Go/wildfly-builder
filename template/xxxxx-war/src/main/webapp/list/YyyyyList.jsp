@@ -121,6 +121,7 @@ table.pojo_tablestyle td:last-child a.btn {
     overflow-wrap: anywhere !important;
     white-space: normal !important;
     max-width: none !important;
+    overflow: visible !important;
   }
   table.mobile-stack td:last-child {
     border-bottom: none !important;
@@ -128,33 +129,37 @@ table.pojo_tablestyle td:last-child a.btn {
     width: 100% !important;
     white-space: normal !important;
   }
-  /* Make sure regular pictures and video thumbs both show on mobile */
+  /* Force every thumbnail (picture or video) to be visible on mobile */
   table.mobile-stack td img {
-    max-width: 100% !important;
-    max-height: 200px !important;
+    max-width: 200px !important;
+    max-height: 150px !important;
     width: auto !important;
     height: auto !important;
-    display: block !important;
-    margin: 0.5rem auto !important;
+    min-height: 40px !important;
+    display: inline-block !important;
+    margin: 0.4rem auto !important;
     visibility: visible !important;
     opacity: 1 !important;
+    position: static !important;
   }
   table.mobile-stack td a {
     display: block !important;
     text-align: center;
+    white-space: normal !important;
   }
-  /* Video group still compact on mobile */
+  /* Video group */
   table.mobile-stack td a:has(img[alt="video"]) {
     display: inline-flex !important;
     max-width: 100% !important;
     justify-content: center;
+    white-space: nowrap !important;
   }
   table.mobile-stack td a:has(img[alt="video"]) img {
     display: inline-block !important;
     height: auto !important;
     width: auto !important;
-    max-width: 200px !important;
-    max-height: 150px !important;
+    max-width: 180px !important;
+    max-height: 120px !important;
   }
 }
 </style>
