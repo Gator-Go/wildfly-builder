@@ -11,38 +11,27 @@ if (role == null)
 
 <style>
 /* Keep video indicators left and right of the thumbnail on all screen sizes */
-/* Video indicator group (left icon + thumb + right icon) stays compact */
 table.pojo_tablestyle td a:has(img[alt="video"]) {
   display: inline-flex !important;
   flex-direction: row !important;
   align-items: center !important;
-  justify-content: center !important;
-  gap: 2px !important;
+  justify-content: flex-start !important;
+  gap: 0 !important;
   flex-wrap: nowrap !important;
   white-space: nowrap !important;
-  max-width: 180px !important;
-  width: auto !important;
 }
 table.pojo_tablestyle td a:has(img[alt="video"]) img {
   display: inline-block !important;
-  height: 90px !important;
+  height: 120px !important;
   width: auto !important;
-  max-width: 120px !important;
-  max-height: 90px !important;
+  max-width: 160px !important;
   vertical-align: middle !important;
-  object-fit: contain;
-}
-table.pojo_tablestyle td a:has(img[alt="video"]) img[alt="video"] {
-  height: 24px !important;
-  width: 24px !important;
-  max-width: 24px !important;
-  max-height: 24px !important;
 }
 
-/* Constrain all other list thumbnails / images so columns stay narrow */
+/* Constrain all list thumbnails / images so columns stay narrow */
 table.pojo_tablestyle td img {
-  max-width: 120px !important;
-  max-height: 90px !important;
+  max-width: 160px !important;
+  max-height: 120px !important;
   width: auto !important;
   height: auto !important;
   object-fit: contain;
@@ -51,11 +40,10 @@ table.pojo_tablestyle td img {
 }
 table.pojo_tablestyle td:has(img) {
   width: 1% !important;
-  max-width: 200px !important;
   white-space: nowrap !important;
   text-align: center;
   vertical-align: middle;
-  padding: 0.3rem 0.4rem !important;
+  padding: 0.4rem 0.6rem !important;
 }
 
 /* CLOB / long text columns get the remaining space */
@@ -144,9 +132,9 @@ table.pojo_tablestyle td:last-child a.btn {
   /* Override the general img block rule for the video row */
   table.mobile-stack td a:has(img[alt="video"]) img {
     display: inline-block !important;
-    height: 90px !important;
+    height: 120px !important;
     width: auto !important;
-    max-width: 120px !important;
+    max-width: 160px !important;
   }
 }
 </style>
