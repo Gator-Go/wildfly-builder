@@ -115,85 +115,43 @@ table.pojo_tablestyle td:last-child a.btn {
   text-align: center;
 }
 
-/* Mobile card layout — force thumbnails visible and CLOB inside the card */
+/* Mobile — force thumbnails + buttons visible */
 @media (max-width: 768px) {
-  table.mobile-stack {
-    display: block !important;
-    width: 100% !important;
-  }
-  table.mobile-stack thead {
-    display: none !important;
-  }
-  table.mobile-stack tbody {
-    display: block !important;
-    width: 100% !important;
-  }
-  table.mobile-stack tr {
-    display: flex !important;
-    flex-direction: column !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    margin: 0 0 1.25rem 0 !important;
-    border: 1px solid #e2e8f0 !important;
-    border-radius: 8px !important;
-    background: #ffffff !important;
-    padding: 0.75rem !important;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.08) !important;
-    box-sizing: border-box !important;
-    overflow: hidden !important;
-  }
-  table.mobile-stack td {
-    display: block !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    border: none !important;
-    padding: 0.5rem 0.25rem !important;
-    text-align: left !important;
-    border-bottom: 1px dashed #e2e8f0 !important;
-    word-break: break-word !important;
-    overflow-wrap: anywhere !important;
-    white-space: normal !important;
-    overflow: hidden !important;
-    box-sizing: border-box !important;
-  }
-  table.mobile-stack td:last-child {
-    border-bottom: none !important;
-    padding-top: 0.75rem !important;
-  }
-  /* Force every image to show */
+  table.pojo_tablestyle.mobile-stack td img,
   table.mobile-stack td img {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
     max-width: 100% !important;
     max-height: 200px !important;
     width: auto !important;
     height: auto !important;
-    min-height: 40px !important;
-    display: block !important;
+    min-height: 48px !important;
     margin: 0.5rem auto !important;
-    visibility: visible !important;
-    opacity: 1 !important;
     position: static !important;
   }
+  table.pojo_tablestyle.mobile-stack td a,
   table.mobile-stack td a {
     display: block !important;
-    max-width: 100% !important;
+    visibility: visible !important;
   }
-  /* CLOB must stay inside the card */
-  table.mobile-stack td.list-clob,
-  table.mobile-stack th.list-clob {
+  table.pojo_tablestyle.mobile-stack td .btn,
+  table.pojo_tablestyle.mobile-stack td a.btn,
+  table.mobile-stack td .btn,
+  table.mobile-stack td a.btn {
+    display: block !important;
+    visibility: visible !important;
+    width: 100% !important;
+    margin: 0.35rem 0 !important;
+    min-height: 36px !important;
+  }
+  table.pojo_tablestyle.mobile-stack td.list-clob,
+  table.mobile-stack td.list-clob {
     max-width: 100% !important;
     width: 100% !important;
     white-space: normal !important;
     word-break: break-word !important;
     overflow-wrap: anywhere !important;
-    overflow: hidden !important;
-    box-sizing: border-box !important;
-  }
-  table.mobile-stack td .btn,
-  table.mobile-stack td a.btn {
-    display: block !important;
-    width: 100% !important;
-    margin: 0.3rem 0 !important;
-    visibility: visible !important;
   }
 }
 </style>
