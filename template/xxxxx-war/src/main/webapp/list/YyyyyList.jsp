@@ -40,7 +40,6 @@ table.pojo_tablestyle a.video-thumb::after {
   pointer-events: none;
   z-index: 3;
 }
-/* For Post type where class is on the img */
 table.pojo_tablestyle a:has(img.video-thumb-img) {
   position: relative !important;
   display: inline-block !important;
@@ -116,7 +115,7 @@ table.pojo_tablestyle td:last-child a.btn {
   text-align: center;
 }
 
-/* Mobile card layout — keep content visible and inside the card */
+/* Mobile card layout — force thumbnails visible and CLOB inside the card */
 @media (max-width: 768px) {
   table.mobile-stack {
     display: block !important;
@@ -140,8 +139,8 @@ table.pojo_tablestyle td:last-child a.btn {
     background: #ffffff !important;
     padding: 0.75rem !important;
     box-shadow: 0 4px 12px rgba(0,0,0,0.08) !important;
-    box-sizing: border-box;
-    overflow: visible !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
   }
   table.mobile-stack td {
     display: block !important;
@@ -154,27 +153,40 @@ table.pojo_tablestyle td:last-child a.btn {
     word-break: break-word !important;
     overflow-wrap: anywhere !important;
     white-space: normal !important;
-    overflow: visible !important;
-    box-sizing: border-box;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
   }
   table.mobile-stack td:last-child {
     border-bottom: none !important;
     padding-top: 0.75rem !important;
-    width: 100% !important;
   }
+  /* Force every image to show */
   table.mobile-stack td img {
     max-width: 100% !important;
-    max-height: 180px !important;
+    max-height: 200px !important;
     width: auto !important;
     height: auto !important;
+    min-height: 40px !important;
     display: block !important;
-    margin: 0.4rem auto !important;
+    margin: 0.5rem auto !important;
     visibility: visible !important;
+    opacity: 1 !important;
+    position: static !important;
   }
-  table.mobile-stack td a.video-thumb {
+  table.mobile-stack td a {
     display: block !important;
-    margin: 0 auto;
     max-width: 100% !important;
+  }
+  /* CLOB must stay inside the card */
+  table.mobile-stack td.list-clob,
+  table.mobile-stack th.list-clob {
+    max-width: 100% !important;
+    width: 100% !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+    overflow-wrap: anywhere !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
   }
   table.mobile-stack td .btn,
   table.mobile-stack td a.btn {
@@ -182,11 +194,6 @@ table.pojo_tablestyle td:last-child a.btn {
     width: 100% !important;
     margin: 0.3rem 0 !important;
     visibility: visible !important;
-  }
-  table.mobile-stack td.list-clob {
-    max-width: 100% !important;
-    white-space: normal !important;
-    word-break: break-word !important;
   }
 }
 </style>
