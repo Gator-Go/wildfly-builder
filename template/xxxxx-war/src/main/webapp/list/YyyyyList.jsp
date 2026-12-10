@@ -10,7 +10,7 @@ if (role == null)
 %>
 
 <style>
-/* Desktop image constraints - play overlay CSS removed */
+/* Desktop image constraints */
 table.pojo_tablestyle td img {
   max-width: 200px !important;
   max-height: 150px !important;
@@ -20,6 +20,13 @@ table.pojo_tablestyle td img {
   display: inline-block;
   vertical-align: middle;
 }
+table.pojo_tablestyle td:has(img) {
+  width: 1% !important;
+  max-width: 220px !important;
+  white-space: nowrap !important;
+  text-align: center;
+}
+/* remaining styles as in cleaned version without play overlay */
 </style>
 
-<!-- full cleaned JSP without play overlay -->
+<!-- full JSP content from local artifact -->
