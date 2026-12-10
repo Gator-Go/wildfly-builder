@@ -10,39 +10,49 @@ if (role == null)
 %>
 
 <style>
-/* Desktop: keep thumbnail size, stack action buttons vertically in a narrow column, give CLOB the rest */
+/* Desktop: fixed thumbnail + action columns; constrain short fields (date etc.); CLOB takes remaining space */
 table.pojo_tablestyle {
   width: 100%;
-  table-layout: fixed;
+  table-layout: fixed !important;
+}
+/* Thumbnail column */
+table.pojo_tablestyle td:has(img),
+table.pojo_tablestyle th:has(img) {
+  width: 160px !important;
+  max-width: 160px !important;
+  min-width: 160px !important;
+  white-space: nowrap !important;
+  text-align: center;
+  padding: 0.25rem !important;
 }
 table.pojo_tablestyle td img {
-  max-width: 200px !important;
-  max-height: 150px !important;
+  max-width: 150px !important;
+  max-height: 110px !important;
   width: auto !important;
   height: auto !important;
   object-fit: contain;
   display: inline-block;
   vertical-align: middle;
 }
-table.pojo_tablestyle td:has(img) {
-  width: 1% !important;
-  max-width: 220px !important;
-  white-space: nowrap !important;
-  text-align: center;
-}
+/* CLOB / posting text — takes the flexible space */
 table.pojo_tablestyle th.list-clob,
 table.pojo_tablestyle td.list-clob {
   width: auto !important;
-  min-width: 45%;
+  min-width: 40% !important;
   white-space: normal;
   word-break: break-word;
   overflow-wrap: anywhere;
 }
-/* Action column: force fixed narrow width on the right, stack buttons vertically */
-table.pojo_tablestyle {
-  table-layout: fixed !important;
-  width: 100% !important;
+/* Short columns (date, member, etc.) — keep them narrow */
+table.pojo_tablestyle td:not(:has(img)):not(.list-clob):not(:last-child),
+table.pojo_tablestyle th:not(:has(img)):not(.list-clob):not(:last-child) {
+  width: 120px !important;
+  max-width: 140px !important;
+  white-space: nowrap !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
+/* Action column — fixed narrow, right-aligned, stacked */
 table.pojo_tablestyle th:last-child,
 table.pojo_tablestyle td:last-child {
   width: 90px !important;
