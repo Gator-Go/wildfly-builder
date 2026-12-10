@@ -10,14 +10,14 @@ if (role == null)
 %>
 
 <style>
-/* Desktop: fixed space for thumbnails and action buttons; CLOB takes the rest */
+/* Desktop: keep thumbnail size, stack action buttons vertically in a narrow column, give CLOB the rest */
 table.pojo_tablestyle {
-  table-layout: auto;
   width: 100%;
+  table-layout: auto;
 }
 table.pojo_tablestyle td img {
-  max-width: 120px !important;
-  max-height: 90px !important;
+  max-width: 200px !important;
+  max-height: 150px !important;
   width: auto !important;
   height: auto !important;
   object-fit: contain;
@@ -25,36 +25,36 @@ table.pojo_tablestyle td img {
   vertical-align: middle;
 }
 table.pojo_tablestyle td:has(img) {
-  width: 130px !important;
-  max-width: 130px !important;
+  width: 1% !important;
+  max-width: 220px !important;
   white-space: nowrap !important;
   text-align: center;
-  padding: 0.25rem !important;
 }
 table.pojo_tablestyle th.list-clob,
 table.pojo_tablestyle td.list-clob {
   width: auto !important;
-  min-width: 40%;
+  min-width: 45%;
   white-space: normal;
   word-break: break-word;
   overflow-wrap: anywhere;
 }
+/* Action column: narrow and stacked vertically */
 table.pojo_tablestyle td:last-child {
-  width: 90px !important;
+  width: 80px !important;
   max-width: 90px !important;
   white-space: nowrap !important;
   text-align: center;
-  padding: 0.25rem !important;
+  vertical-align: middle;
 }
 table.pojo_tablestyle td:last-child .btn,
 table.pojo_tablestyle td:last-child a.btn {
-  display: inline-block !important;
-  margin: 0.15rem 0 !important;
-  width: auto !important;
-  min-width: 60px;
-  max-width: 80px;
-  padding: 0.25rem 0.5rem !important;
-  font-size: 0.85rem;
+  display: block !important;
+  margin: 0.2rem auto !important;
+  width: 70px !important;
+  max-width: 70px !important;
+  padding: 0.25rem 0.4rem !important;
+  font-size: 0.8rem;
+  box-sizing: border-box;
 }
 
 /* Mobile — absolute force */
