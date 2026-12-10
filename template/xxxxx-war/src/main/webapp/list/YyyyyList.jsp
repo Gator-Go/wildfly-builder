@@ -13,7 +13,7 @@ if (role == null)
 /* Desktop: keep thumbnail size, stack action buttons vertically in a narrow column, give CLOB the rest */
 table.pojo_tablestyle {
   width: 100%;
-  table-layout: auto;
+  table-layout: fixed;
 }
 table.pojo_tablestyle td img {
   max-width: 200px !important;
@@ -38,23 +38,27 @@ table.pojo_tablestyle td.list-clob {
   word-break: break-word;
   overflow-wrap: anywhere;
 }
-/* Action column: narrow and stacked vertically */
+/* Action column: fixed narrow width, right-aligned, stacked */
+table.pojo_tablestyle th:last-child,
 table.pojo_tablestyle td:last-child {
-  width: 80px !important;
-  max-width: 90px !important;
+  width: 85px !important;
+  max-width: 85px !important;
+  min-width: 85px !important;
   white-space: nowrap !important;
-  text-align: center;
+  text-align: right !important;
   vertical-align: middle;
+  padding-right: 0.5rem !important;
 }
 table.pojo_tablestyle td:last-child .btn,
 table.pojo_tablestyle td:last-child a.btn {
-  display: block !important;
-  margin: 0.2rem auto !important;
+  display: inline-block !important;
+  margin: 0.15rem 0 0.15rem auto !important;
   width: 70px !important;
   max-width: 70px !important;
   padding: 0.25rem 0.4rem !important;
   font-size: 0.8rem;
   box-sizing: border-box;
+  text-align: center;
 }
 
 /* Mobile — absolute force */
