@@ -10,35 +10,49 @@ if (role == null)
 %>
 
 <style>
-/* Desktop: fixed space for thumbnails and action buttons; CLOB takes the rest */
+/* Desktop: explicit column widths by position so CLOB gets remaining space */
 table.pojo_tablestyle {
   table-layout: fixed !important;
   width: 100% !important;
 }
-table.pojo_tablestyle td img {
-  max-width: 120px !important;
-  max-height: 90px !important;
+/* Col 1 – thumbnail */
+table.pojo_tablestyle th:nth-child(1),
+table.pojo_tablestyle td:nth-child(1) {
+  width: 150px !important;
+  max-width: 150px !important;
+  min-width: 150px !important;
+  text-align: center;
+  padding: 0.25rem !important;
+}
+table.pojo_tablestyle td:nth-child(1) img {
+  max-width: 140px !important;
+  max-height: 100px !important;
   width: auto !important;
   height: auto !important;
   object-fit: contain;
   display: inline-block;
   vertical-align: middle;
 }
-table.pojo_tablestyle td:has(img) {
-  width: 130px !important;
-  max-width: 130px !important;
-  white-space: nowrap !important;
-  text-align: center;
-  padding: 0.25rem !important;
-}
-table.pojo_tablestyle th.list-clob,
-table.pojo_tablestyle td.list-clob {
+/* Col 2 – CLOB / posting info (takes remaining space) */
+table.pojo_tablestyle th:nth-child(2),
+table.pojo_tablestyle td:nth-child(2) {
   width: auto !important;
-  min-width: 40%;
   white-space: normal;
   word-break: break-word;
   overflow-wrap: anywhere;
 }
+/* Col 3 – date (and similar short fields) */
+table.pojo_tablestyle th:nth-child(3),
+table.pojo_tablestyle td:nth-child(3) {
+  width: 110px !important;
+  max-width: 110px !important;
+  min-width: 110px !important;
+  white-space: nowrap !important;
+  text-align: center;
+}
+/* Col 4 – action buttons, fixed narrow, stacked */
+table.pojo_tablestyle th:nth-child(4),
+table.pojo_tablestyle td:nth-child(4),
 table.pojo_tablestyle th:last-child,
 table.pojo_tablestyle td:last-child {
   width: 85px !important;
@@ -46,9 +60,11 @@ table.pojo_tablestyle td:last-child {
   min-width: 85px !important;
   white-space: normal !important;
   text-align: center !important;
-  padding: 0.25rem !important;
   vertical-align: middle;
+  padding: 0.25rem !important;
 }
+table.pojo_tablestyle td:nth-child(4) .btn,
+table.pojo_tablestyle td:nth-child(4) a.btn,
 table.pojo_tablestyle td:last-child .btn,
 table.pojo_tablestyle td:last-child a.btn {
   display: block !important;
