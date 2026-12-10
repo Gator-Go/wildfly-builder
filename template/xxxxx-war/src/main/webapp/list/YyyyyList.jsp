@@ -40,21 +40,22 @@ table.pojo_tablestyle td.list-clob {
   overflow-wrap: anywhere;
 }
 table.pojo_tablestyle td:last-child {
-  width: 90px !important;
-  max-width: 90px !important;
-  white-space: nowrap !important;
+  width: 80px !important;
+  max-width: 80px !important;
+  white-space: normal !important;
   text-align: center;
   padding: 0.25rem !important;
+  vertical-align: middle;
 }
 table.pojo_tablestyle td:last-child .btn,
 table.pojo_tablestyle td:last-child a.btn {
-  display: inline-block !important;
-  margin: 0.15rem 0 !important;
-  width: auto !important;
-  min-width: 60px;
-  max-width: 80px;
-  padding: 0.25rem 0.5rem !important;
-  font-size: 0.85rem;
+  display: block !important;
+  margin: 0.2rem auto !important;
+  width: 68px !important;
+  max-width: 68px !important;
+  padding: 0.25rem 0.4rem !important;
+  font-size: 0.8rem;
+  box-sizing: border-box;
 }
 
 /* Mobile — absolute force */
