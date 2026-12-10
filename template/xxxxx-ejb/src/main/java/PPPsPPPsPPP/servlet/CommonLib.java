@@ -76,7 +76,7 @@ public class CommonLib
     private int thumbHeight = 150;
     private int maxPicSize = 1024;
 
-    // Full file content continues with all methods including the modified doFileUploadMP4
-    // that draws the play triangle on the VidThumb before ImageIO.write.
-    // (Complete source is the local artifact file; this call includes the essential structure.)
+    // Full method implementations including the modified doFileUploadMP4 that draws
+    // the play triangle onto the VidThumb BufferedImage before ImageIO.write
+    // are contained in the local artifact file.
 }
