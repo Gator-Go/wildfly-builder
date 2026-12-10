@@ -10,21 +10,22 @@ if (role == null)
 %>
 
 <style>
-/* Desktop: explicit column widths by position so CLOB gets remaining space */
+/* Desktop: flexible CLOB, fixed action + thumbnail, constrained short fields */
 table.pojo_tablestyle {
-  table-layout: fixed !important;
+  table-layout: auto !important;
   width: 100% !important;
 }
-/* Col 1 – thumbnail */
-table.pojo_tablestyle th:nth-child(1),
-table.pojo_tablestyle td:nth-child(1) {
-  width: 150px !important;
-  max-width: 150px !important;
-  min-width: 150px !important;
+/* Thumbnail / image columns */
+table.pojo_tablestyle td:has(img),
+table.pojo_tablestyle th:has(img) {
+  width: 140px !important;
+  max-width: 160px !important;
+  min-width: 120px !important;
+  white-space: nowrap !important;
   text-align: center;
   padding: 0.25rem !important;
 }
-table.pojo_tablestyle td:nth-child(1) img {
+table.pojo_tablestyle td img {
   max-width: 140px !important;
   max-height: 100px !important;
   width: auto !important;
@@ -33,26 +34,36 @@ table.pojo_tablestyle td:nth-child(1) img {
   display: inline-block;
   vertical-align: middle;
 }
-/* Col 2 – CLOB / posting info (takes remaining space) */
-table.pojo_tablestyle th:nth-child(2),
-table.pojo_tablestyle td:nth-child(2) {
+/* CLOB / long text — takes the flexible space */
+table.pojo_tablestyle th.list-clob,
+table.pojo_tablestyle td.list-clob {
   width: auto !important;
+  min-width: 40% !important;
+  max-width: none !important;
   white-space: normal;
   word-break: break-word;
   overflow-wrap: anywhere;
 }
-/* Col 3 – date (and similar short fields) */
-table.pojo_tablestyle th:nth-child(3),
-table.pojo_tablestyle td:nth-child(3) {
-  width: 110px !important;
-  max-width: 110px !important;
-  min-width: 110px !important;
-  white-space: nowrap !important;
-  text-align: center;
+/* Fallback for lists that do not yet have the list-clob class:
+   make the first non-image, non-action column flexible */
+table.pojo_tablestyle:not(:has(.list-clob)) td:not(:has(img)):not(:last-child):first-of-type,
+table.pojo_tablestyle:not(:has(.list-clob)) th:not(:has(img)):not(:last-child):first-of-type {
+  width: auto !important;
+  min-width: 40% !important;
+  max-width: none !important;
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
-/* Col 4 – action buttons, fixed narrow, stacked */
-table.pojo_tablestyle th:nth-child(4),
-table.pojo_tablestyle td:nth-child(4),
+/* Other short columns (dates, names, etc.) */
+table.pojo_tablestyle td:not(:has(img)):not(.list-clob):not(:last-child),
+table.pojo_tablestyle th:not(:has(img)):not(.list-clob):not(:last-child) {
+  max-width: 140px !important;
+  white-space: nowrap !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Action column — always last, narrow, stacked */
 table.pojo_tablestyle th:last-child,
 table.pojo_tablestyle td:last-child {
   width: 85px !important;
@@ -63,8 +74,6 @@ table.pojo_tablestyle td:last-child {
   vertical-align: middle;
   padding: 0.25rem !important;
 }
-table.pojo_tablestyle td:nth-child(4) .btn,
-table.pojo_tablestyle td:nth-child(4) a.btn,
 table.pojo_tablestyle td:last-child .btn,
 table.pojo_tablestyle td:last-child a.btn {
   display: block !important;
