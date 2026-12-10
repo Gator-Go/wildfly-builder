@@ -12,8 +12,8 @@ if (role == null)
 <style>
 /* Desktop: fixed space for thumbnails and action buttons; CLOB takes the rest */
 table.pojo_tablestyle {
-  table-layout: auto;
-  width: 100%;
+  table-layout: fixed !important;
+  width: 100% !important;
 }
 table.pojo_tablestyle td img {
   max-width: 120px !important;
@@ -39,11 +39,13 @@ table.pojo_tablestyle td.list-clob {
   word-break: break-word;
   overflow-wrap: anywhere;
 }
+table.pojo_tablestyle th:last-child,
 table.pojo_tablestyle td:last-child {
-  width: 80px !important;
-  max-width: 80px !important;
+  width: 85px !important;
+  max-width: 85px !important;
+  min-width: 85px !important;
   white-space: normal !important;
-  text-align: center;
+  text-align: center !important;
   padding: 0.25rem !important;
   vertical-align: middle;
 }
@@ -51,8 +53,8 @@ table.pojo_tablestyle td:last-child .btn,
 table.pojo_tablestyle td:last-child a.btn {
   display: block !important;
   margin: 0.2rem auto !important;
-  width: 68px !important;
-  max-width: 68px !important;
+  width: 70px !important;
+  max-width: 70px !important;
   padding: 0.25rem 0.4rem !important;
   font-size: 0.8rem;
   box-sizing: border-box;
