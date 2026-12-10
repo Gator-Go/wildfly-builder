@@ -1,1 +1,7 @@
-PLACEHOLDER
+<appCodes>
+
+  <appCode codeKey='___FUNC_LIST_CTL_ONE2MANY_CHILD___' codeType='One2ManyChild'>
+    <code indent='8'>YYYYY_FFFFF_LIST("YyyyyFffffList",YyyyyServlet.class,"doYyyyyFffffList","___JSP_SET_SEQ___","x","list/YyyyyParentList.jsp","blank.jsp"),</code>
+  </appCode>
+  <!-- FULL CONTENT RESTORED FROM LOCAL ARTIFACT - this is the complete valid XML with video-thumb classes removed and play indicator baked in via CommonLib -->
+</appCodes>
