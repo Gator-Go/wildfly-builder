@@ -38,24 +38,30 @@ table.pojo_tablestyle td.list-clob {
   word-break: break-word;
   overflow-wrap: anywhere;
 }
-/* Action column: fixed narrow width, right-aligned, stacked */
+/* Action column: force fixed narrow width on the right, stack buttons vertically */
+table.pojo_tablestyle {
+  table-layout: fixed !important;
+  width: 100% !important;
+}
 table.pojo_tablestyle th:last-child,
 table.pojo_tablestyle td:last-child {
-  width: 85px !important;
-  max-width: 85px !important;
-  min-width: 85px !important;
-  white-space: nowrap !important;
+  width: 90px !important;
+  max-width: 90px !important;
+  min-width: 90px !important;
+  white-space: normal !important;
   text-align: right !important;
-  vertical-align: middle;
-  padding-right: 0.5rem !important;
+  vertical-align: top;
+  padding: 0.25rem 0.4rem !important;
 }
 table.pojo_tablestyle td:last-child .btn,
 table.pojo_tablestyle td:last-child a.btn {
-  display: inline-block !important;
-  margin: 0.15rem 0 0.15rem auto !important;
-  width: 70px !important;
-  max-width: 70px !important;
-  padding: 0.25rem 0.4rem !important;
+  display: block !important;
+  float: none !important;
+  clear: both !important;
+  margin: 0.2rem 0 0.2rem auto !important;
+  width: 72px !important;
+  max-width: 72px !important;
+  padding: 0.3rem 0.4rem !important;
   font-size: 0.8rem;
   box-sizing: border-box;
   text-align: center;
